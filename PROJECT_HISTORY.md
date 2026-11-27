@@ -13,6 +13,7 @@ These rules apply to every change in this repository, including future batches.
 - Define each permission, API contract, and product configuration in one authoritative module. Consumers must import it rather than maintain their own copies.
 - Existing owners: `src/content.ts` for society/contact/navigation content; `src/i18n.tsx` for supported languages; `src/locales/catalogue.ts` for shared translations; `src/theme.tsx` for theme behavior; and `src/application/schema.ts` for application fields and validation.
 - Application translations belong in `src/application/messages.ts` and are accessed through `src/application/copy.ts`.
+- Browser support targets are owned by `package.json` (`browserslist`). Vite's JavaScript/CSS builds and Autoprefixer must use that policy. Keep Tailwind on the 3.4 line while iOS 14.5/15 support is required; Tailwind 4's Safari 16.4 floor is incompatible with that policy. Shared native-API fallbacks live in `src/lib/browser.ts`.
 - When changing theme initialization, keep the pre-paint initialization in `index.html` consistent with the theme owner. Consolidate duplicated rules when changing that implementation.
 - When a backend is introduced, establish shared request/response schemas and a canonical server permission policy before implementing consumers. Do not invent a second contract in UI components.
 

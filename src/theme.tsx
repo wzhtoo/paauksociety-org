@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
+import { subscribeMediaQuery } from './lib/browser'
 
 export type Theme = 'light' | 'dark' | 'warm'
 const ThemeContext = createContext<{ theme: Theme; setTheme: (theme: Theme) => void } | null>(null)
@@ -26,8 +27,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     if (typeof window.matchMedia !== 'function') return
     const media = window.matchMedia('(prefers-color-scheme: dark)')
     const onChange = (event: MediaQueryListEvent) => setSystemDark(event.matches)
-    media.addEventListener('change', onChange)
-    return () => media.removeEventListener('change', onChange)
+    return subscribeMediaQuery(media, onChange)
   }, [])
 
   useEffect(() => {

@@ -1,6 +1,6 @@
 # Pa-Auk Society
 
-A responsive multilingual website built with **React, TypeScript, Tailwind CSS 4, and Vite**. Content and original monastery photographs are adapted from [paauksociety.org](https://paauksociety.org/).
+A responsive multilingual website built with **React, TypeScript, Tailwind CSS 3.4, and Vite**. Content and original monastery photographs are adapted from [paauksociety.org](https://paauksociety.org/).
 
 ## Run locally
 
@@ -21,6 +21,14 @@ npm run preview
 ```
 
 The production website is generated in `dist/`.
+
+## Browser compatibility
+
+The browser policy lives in `package.json` under `browserslist`: iOS Safari 14.5+, desktop Safari 14.1+, Chrome/Edge 88+, and Firefox 90+. This includes iPhone 7 running iOS 15. Devices running earlier iOS releases are outside the current support target.
+
+Tailwind CSS 3.4 is used because Tailwind 4 requires Safari 16.4+. Vite uses the same browser policy for JavaScript transforms and bundled runtime polyfills; Autoprefixer and CSS minification also use these targets. The build runs `scripts/check-compat.mjs` to guard against accidentally emitting unsupported CSS layers, modern colour functions, or losing the mobile viewport fallback.
+
+Selected radio styling uses an explicit state class instead of `:has()`. Viewport heights, focus outlines, media-query listeners, and optional region-name formatting have older-browser fallbacks. Actual iPhone 7/Safari device testing has not been performed in this environment. References: [Tailwind compatibility](https://tailwindcss.com/docs/compatibility#browser-support), [Vite browser compatibility](https://vite.dev/guide/build#browser-compatibility).
 
 ## Engineering conventions
 
@@ -51,7 +59,9 @@ GitHub origin uses the account-specific SSH alias: `git@github.com-wzhtoo:wzhtoo
 - `src/ui/PreferenceMenu.tsx`: shared theme/language menu with keyboard navigation, focus handling, and viewport bounds. Menus render outside the sticky header so they cannot be clipped by it.
 - `src/preferences.css`: language typography and mobile header controls.
 - `src/components.tsx`: shared navigation, footer, and content components.
-- `src/styles.css`: Tailwind configuration, colour palette, typography, and responsive styles.
+- `tailwind.config.ts` and `postcss.config.mjs`: Tailwind 3 utilities and vendor prefixes, using the colour/font variables defined in CSS.
+- `src/styles.css`: colour palette, typography, and responsive styles.
+- `src/lib/browser.ts`: shared media-query and optional Intl fallbacks.
 - `src/application/`: form components, validation schema, country options, and six-language form messages.
 - `src/application.css`: application layout, Warm palette, appearance menu, mobile control alignment, and A4 print styles.
 

@@ -13,7 +13,11 @@
           theme = localStorage.getItem('paauk-theme')
         } catch {}
         if (theme !== 'light' && theme !== 'dark' && theme !== 'warm') {
-          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          theme =
+            typeof window.matchMedia === 'function' &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light'
         }
         document.documentElement.dataset.theme = theme
         document.documentElement.classList.toggle('dark', theme === 'dark')

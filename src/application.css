@@ -65,7 +65,7 @@
   display: grid;
   grid-template-columns: 245px minmax(0, 1fr);
   gap: 40px;
-  align-items: start;
+  align-items: flex-start;
 }
 .application-sidebar {
   position: sticky;
@@ -165,6 +165,7 @@
   display: block;
   font-size: 13px;
   color: var(--color-muted);
+  overflow-wrap: break-word;
   overflow-wrap: anywhere;
   margin-top: 5px;
 }
@@ -175,7 +176,7 @@
 }
 .application-privacy {
   display: flex;
-  align-items: start;
+  align-items: flex-start;
   gap: 9px;
   margin-bottom: 15px;
   color: var(--color-muted);
@@ -197,7 +198,7 @@
 }
 .application-card-header {
   display: flex;
-  align-items: start;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 20px;
   padding: 30px 35px 27px;
@@ -256,7 +257,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 25px 24px;
-  align-items: start;
+  align-items: flex-start;
 }
 .application-field {
   min-width: 0;
@@ -353,7 +354,7 @@
   cursor: pointer;
   font-size: 14px;
 }
-.radio-options label:has(input:checked) {
+.radio-options label.is-selected {
   background: var(--surface-hover);
   border-color: var(--color-accent);
   color: var(--color-ink);
@@ -371,7 +372,7 @@
 }
 .field-error {
   display: flex;
-  align-items: start;
+  align-items: flex-start;
   gap: 6px;
   color: var(--form-error);
   margin-top: 8px;
@@ -386,7 +387,7 @@
 }
 .application-error-summary {
   display: flex;
-  align-items: start;
+  align-items: flex-start;
   gap: 10px;
   padding: 13px 15px;
   margin-bottom: 25px;
@@ -428,7 +429,7 @@
   display: grid;
   grid-template-columns: 1fr 190px;
   gap: 30px;
-  align-items: start;
+  align-items: flex-start;
 }
 .photo-section h3 {
   font-size: 28px;
@@ -486,6 +487,7 @@
   max-width: 190px;
   font-size: 12px;
   color: var(--color-muted);
+  overflow-wrap: break-word;
   overflow-wrap: anywhere;
   text-align: center;
 }
@@ -497,7 +499,7 @@
 }
 .application-inline-note {
   display: flex;
-  align-items: start;
+  align-items: flex-start;
   gap: 9px;
   padding-top: 25px;
   margin-top: 28px;
@@ -513,7 +515,7 @@
 }
 .review-notice {
   display: flex;
-  align-items: start;
+  align-items: flex-start;
   gap: 10px;
   padding: 13px 15px;
   background: var(--surface-muted);
@@ -560,6 +562,7 @@
   font-size: 16px;
   color: var(--color-ink);
   white-space: pre-wrap;
+  overflow-wrap: break-word;
   overflow-wrap: anywhere;
 }
 .review-photo {
@@ -578,6 +581,7 @@
 .review-photo span {
   color: var(--color-muted);
   font-size: 12px;
+  overflow-wrap: break-word;
   overflow-wrap: anywhere;
 }
 .application-guidelines {
@@ -593,7 +597,7 @@
 }
 .application-guidelines li {
   display: flex;
-  align-items: start;
+  align-items: flex-start;
   gap: 10px;
   color: var(--color-muted);
   font-size: 14px;
@@ -608,7 +612,7 @@
 }
 .application-confirm {
   display: flex;
-  align-items: start;
+  align-items: flex-start;
   gap: 12px;
   padding: 18px;
   margin-top: 25px;
@@ -633,7 +637,7 @@
   display: flex;
   flex-direction: column;
   gap: 18px;
-  align-items: start;
+  align-items: flex-start;
   background: var(--surface-muted);
 }
 .application-submit-note h3 {
@@ -662,7 +666,7 @@
     grid-template-columns: 1fr;
   }
   .photo-upload {
-    align-items: start;
+    align-items: flex-start;
   }
   .application-intro > .application-status {
     display: none;

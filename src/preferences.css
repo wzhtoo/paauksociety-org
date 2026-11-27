@@ -88,17 +88,18 @@ html[lang='zh'] {
   line-height: 1.8;
 }
 .preference-panel [role='menuitemradio']:hover,
-.preference-panel [role='menuitemradio']:focus-visible,
+.preference-panel [role='menuitemradio']:focus,
 .preference-panel [aria-checked='true'] {
   color: var(--color-accent);
   background: var(--surface-hover);
 }
-.preference-panel [role='menuitemradio']:focus-visible {
+.preference-panel [role='menuitemradio']:focus {
   outline-offset: -2px;
 }
 .preference-option-label {
   min-width: 0;
   flex: 1;
+  overflow-wrap: break-word;
   overflow-wrap: anywhere;
   font-family:
     'DM Sans Variable', 'Noto Sans Myanmar', 'Noto Sans Thai', 'Noto Sans Sinhala',
@@ -136,6 +137,7 @@ html[lang='zh'] {
   .site-header .brand .brand-name {
     font-size: clamp(18px, 5.1vw, 22px);
     line-height: 1.65;
+    overflow-wrap: break-word;
     overflow-wrap: anywhere;
   }
   .header-controls {
@@ -246,7 +248,7 @@ html:not([lang='en']) .desktop-nav a {
     font-size: clamp(1.8rem, 7vw, 2.7rem);
   }
   html:not([lang='en']) .hero-content > .flex {
-    align-items: start;
+    align-items: flex-start;
     flex-direction: column;
     gap: 12px;
   }
@@ -255,6 +257,7 @@ html:not([lang='en']) .desktop-nav a {
   }
   .hero-content {
     min-width: 0;
+    overflow-wrap: break-word;
     overflow-wrap: anywhere;
   }
   .home-hero {

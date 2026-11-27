@@ -28,7 +28,7 @@ export default function App() {
     document.title = `${title ? t(title[0], title[1]) : t('Page not found', 'စာမျက်နှာ မတွေ့ပါ')} · Pa-Auk Society`
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView()
     else if (pathname !== previousPath.current) {
-      window.scrollTo({ top: 0, behavior: 'instant' })
+      window.scrollTo(0, 0)
       main.current?.focus({ preventScroll: true })
     }
     previousPath.current = pathname

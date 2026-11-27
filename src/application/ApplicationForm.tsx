@@ -16,6 +16,7 @@ import {
 import { contact } from '../content'
 import { Eyebrow } from '../components'
 import { useLanguage } from '../i18n'
+import { createRegionFormatter } from '../lib/browser'
 import { useApplicationText } from './copy'
 import {
   countries,
@@ -85,7 +86,10 @@ function ApplicationField({
           <legend>{label}</legend>
           <div className="radio-options">
             {field.options?.map((option) => (
-              <label key={option.value}>
+              <label
+                key={option.value}
+                className={value === option.value ? 'is-selected' : undefined}
+              >
                 <input
                   type="radio"
                   name={field.key}
@@ -295,12 +299,14 @@ export function ApplicationForm() {
     const value = data[field.key]
     if (!value.trim()) return at('Not provided')
     if (field.options) return at(field.options.find((option) => option.value === value)!.label)
-    if (field.type === 'country')
-      return new Intl.DisplayNames([language], { type: 'region' }).of(value) ?? value
+    if (field.type === 'country') return createRegionFormatter(language)(value)
     if (field.type === 'date')
-      return new Intl.DateTimeFormat(language, { timeZone: 'UTC', dateStyle: 'long' }).format(
-        new Date(`${value}T00:00:00Z`),
-      )
+      return new Intl.DateTimeFormat(language, {
+        timeZone: 'UTC',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+      }).format(new Date(`${value}T00:00:00Z`))
     return value
   }
   const stepLabel = at('Step {current} of {total}')

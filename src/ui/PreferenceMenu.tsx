@@ -86,7 +86,7 @@ export function PreferenceMenu<T extends string>({
       initialFocus.current === 'first'
         ? buttons[0]
         : initialFocus.current === 'last'
-          ? buttons.at(-1)
+          ? buttons[buttons.length - 1]
           : selected
     target?.focus({ preventScroll: true })
     target?.scrollIntoView?.({ block: 'nearest' })

@@ -1,4 +1,5 @@
 import type { ApplicationText } from './copy'
+import { createRegionFormatter } from '../lib/browser'
 
 export const emptyApplication = {
   fullName: '',
@@ -224,9 +225,9 @@ const countryCodes =
     ' ',
   )
 export function countries(language: string) {
-  const display = new Intl.DisplayNames([language], { type: 'region' })
+  const display = createRegionFormatter(language)
   return countryCodes
-    .map((code) => ({ code, name: display.of(code) ?? code }))
+    .map((code) => ({ code, name: display(code) }))
     .sort((a, b) => a.name.localeCompare(b.name, language))
 }
 export function todayInMyanmar() {
