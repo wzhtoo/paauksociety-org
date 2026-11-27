@@ -1,0 +1,72 @@
+# Pa-Auk Society
+
+A responsive multilingual website built with **React, TypeScript, Tailwind CSS 4, and Vite**. Content and original monastery photographs are adapted from [paauksociety.org](https://paauksociety.org/).
+
+## Run locally
+
+Requires Node.js 22.12+ (Node.js 24 recommended).
+
+```sh
+npm install
+npm run dev
+```
+
+Open **http://127.0.0.1:5180**. On Windows PowerShell, use `npm.cmd` instead of `npm` if the execution policy blocks `npm.ps1`.
+
+```sh
+npm run typecheck
+npm test
+npm run build
+npm run preview
+```
+
+The production website is generated in `dist/`.
+
+## Engineering conventions
+
+All changes follow the [repository engineering rules](PROJECT_HISTORY.md): DRY, a single source of truth, reusable UI components, separation of concerns, and a duplicate code audit for every batch.
+
+GitHub origin uses the account-specific SSH alias: `git@github.com-wzhtoo:wzhtoo/paauksociety-org.git`.
+
+## Pages and features
+
+- Home, Our society, Pariyatti, Application, Visitor guide, Contact, and Dhamma connections.
+- Six languages: English, Myanmar, Simplified Chinese, Thai, Sinhala, and Vietnamese. Navigation, page content, FAQ, contact information, and page titles update together.
+- Appearance icon menu for Light, Dark, and Warm themes, with keyboard navigation. The initial theme follows the device setting, with manual choices remembered when browser storage is available. Theme initialization runs before the first paint.
+- Language preferences are remembered on the device when browser storage is available.
+- Searchable FAQ with topic filters and accessible native accordions.
+- Six-step application worksheet based on the supplied reference screenshots: identity, stay and practice, contact, emergency contact, photo and conditional ordination details, and a review. Required fields, date order, phone/email formats, and photo size/type are validated before progressing. Review output supports printing and the browser's Save as PDF option.
+- Responsive navigation, keyboard focus states, skip link, reduced-motion support, and a custom not-found page.
+- Links to the centre’s official application portal, email, telephone, Google Maps, and associated organisations.
+- Self-hosted fonts and photographs; the page does not depend on third-party image or font servers.
+
+## Content and editing
+
+- `src/content.ts`: navigation, contact details, FAQ, and related links.
+- `src/pages/`: bilingual page content and layouts.
+- `src/i18n.tsx`: supported languages, language state, and translation helpers.
+- `src/locales/catalogue.ts`: Chinese, Thai, Sinhala, and Vietnamese translations, with Myanmar labels for shared controls. English and Myanmar content remain beside each other in the page and content files.
+- `src/theme.tsx`: Light/Dark/Warm theme state, device appearance preference, and saved theme.
+- `src/Preferences.tsx`: accessible language selector and theme icon button.
+- `src/ui/PreferenceMenu.tsx`: shared theme/language menu with keyboard navigation, focus handling, and viewport bounds. Menus render outside the sticky header so they cannot be clipped by it.
+- `src/preferences.css`: language typography and mobile header controls.
+- `src/components.tsx`: shared navigation, footer, and content components.
+- `src/styles.css`: Tailwind configuration, colour palette, typography, and responsive styles.
+- `src/application/`: form components, validation schema, country options, and six-language form messages.
+- `src/application.css`: application layout, Warm palette, appearance menu, mobile control alignment, and A4 print styles.
+
+This is a frontend implementation. The application worksheet holds entered details and photos in memory for the current page; they are not uploaded, saved to browser storage, or sent to the centre. Leaving or refreshing clears the form. Applicants can review and print/save a PDF, then complete official submission at **https://apply.paauksociety.org/**. No submission API is configured, and the worksheet does not claim to submit or approve an application. The displayed centre guidelines are a preparation summary; the official portal contains the full conditions. Contact links use the visitor’s phone or email application. Confirm current arrangements with the centre before travel. Non-English content is translated for this implementation; it is not an official translation supplied by the society. Translations are bundled locally and do not use an external translation service. Thai, Sinhala, and Myanmar fonts are self-hosted; Chinese uses available system fonts.
+
+Source pages reviewed on 28 November 2026:
+
+- https://paauksociety.org/
+- https://paauksociety.org/application/
+- https://paauksociety.org/paliyati/
+- https://paauksociety.org/faq/
+- https://paauksociety.org/contact-us/
+
+Photographs and the Asoka Lions emblem are downloaded from the original site’s `wp-content/uploads/2019/06/` directory. Original rights remain with their respective owners.
+
+## Static hosting
+
+Deploy `dist/` to your preferred static host. Configure the host to serve `index.html` for application routes so direct links and browser refreshes work. `public/_redirects` provides this fallback for hosts that support Netlify-style redirects. For Nginx, use `try_files $uri $uri/ /index.html;`. Existing URLs `/paliyati` and `/contact-us` are also supported.
