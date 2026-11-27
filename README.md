@@ -70,3 +70,9 @@ Photographs and the Asoka Lions emblem are downloaded from the original site’s
 ## Static hosting
 
 Deploy `dist/` to your preferred static host. Configure the host to serve `index.html` for application routes so direct links and browser refreshes work. `public/_redirects` provides this fallback for hosts that support Netlify-style redirects. For Nginx, use `try_files $uri $uri/ /index.html;`. Existing URLs `/paliyati` and `/contact-us` are also supported.
+
+### Vercel
+
+Import `wzhtoo/paauksociety-org` from GitHub, select the **Vite** framework preset, keep the root directory at the repository root, and use `npm run build` with output directory `dist`. The install command can stay automatic or use `npm ci`. Select `main` as the production branch. The current frontend does not require new environment variables.
+
+The root `vercel.json` supplies the SPA rewrite required for direct links and refreshes on routes such as `/application`, `/faq`, and `/contact`. After deployment, open and refresh these routes to verify routing. Official reference: [Vite SPAs on Vercel](https://vercel.com/docs/frameworks/frontend/vite#using-vite-to-make-spas).
