@@ -86,3 +86,5 @@ Deploy `dist/` to your preferred static host. Configure the host to serve `index
 Import `wzhtoo/paauksociety-org` from GitHub, select the **Vite** framework preset, keep the root directory at the repository root, and use `npm run build` with output directory `dist`. The install command can stay automatic or use `npm ci`. Select `main` as the production branch. The current frontend does not require new environment variables.
 
 The root `vercel.json` supplies the SPA rewrite required for direct links and refreshes on routes such as `/application`, `/faq`, and `/contact`. After deployment, open and refresh these routes to verify routing. Official reference: [Vite SPAs on Vercel](https://vercel.com/docs/frameworks/frontend/vite#using-vite-to-make-spas).
+
+For connecting the original `paauksociety.org` domain, see the detailed Burmese guide in [PROJECT_HISTORY.md](PROJECT_HISTORY.md). It covers ownership and repository checks, backups, subdomain review, DNS and email dependencies, legacy URLs, application/CMS integration, launch checks, and rollback. These are planned operations; documenting them does not change the original website or its services.
