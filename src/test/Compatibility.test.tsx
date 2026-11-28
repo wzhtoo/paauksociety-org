@@ -1,7 +1,7 @@
-import { act, screen, within } from '@testing-library/react'
+import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
-import { createRegionFormatter, subscribeMediaQuery } from '../lib/browser'
+import { createRegionFormatter } from '../lib/browser'
 import { renderPage } from './support'
 
 describe('older browser fallbacks', () => {
@@ -18,35 +18,10 @@ describe('older browser fallbacks', () => {
     expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('A quiet place.')
   })
 
-  it('subscribes and cleans up using the modern media-query API', () => {
-    const media = { addEventListener: vi.fn(), removeEventListener: vi.fn() }
-    const listener = vi.fn()
-    const unsubscribe = subscribeMediaQuery(media as unknown as MediaQueryList, listener)
-    expect(media.addEventListener).toHaveBeenCalledWith('change', listener)
-    unsubscribe()
-    expect(media.removeEventListener).toHaveBeenCalledWith('change', listener)
-  })
-
-  it('follows system appearance using Safari’s older addListener API', () => {
-    const media = { matches: false, addListener: vi.fn(), removeListener: vi.fn() }
-    vi.stubGlobal(
-      'matchMedia',
-      vi.fn(() => media),
-    )
-    const view = renderPage()
-    expect(document.documentElement.dataset.theme).toBe('light')
-    const listener = media.addListener.mock.calls[0][0]
-    act(() => listener({ matches: true }))
-    expect(document.documentElement.dataset.theme).toBe('dark')
-    view.unmount()
-    expect(media.removeListener).toHaveBeenCalledWith(listener)
-  })
-
-  it('opens without matchMedia when the optional appearance API is absent', () => {
+  it('does not require matchMedia for navigation or language controls', () => {
     vi.stubGlobal('matchMedia', undefined)
     renderPage()
-    expect(document.documentElement.dataset.theme).toBe('light')
-    expect(screen.getByRole('button', { name: 'Appearance' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Language' })).toBeTruthy()
   })
 
   it('keeps the application usable without Intl.DisplayNames', () => {

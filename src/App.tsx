@@ -1,7 +1,10 @@
-import { useEffect, useRef } from 'react'
+import { lazy, Suspense, useEffect, useRef } from 'react'
 import { Link, Route, Routes, useLocation } from 'react-router'
 import { Footer, Header, PageIntro } from './components'
 import { useLanguage } from './i18n'
+import { focusWithoutScroll } from './lib/browser'
+import { LoadingState } from './ui/LoadingState'
+import { useViewportMetrics } from './ui/useViewportMetrics'
 import { Home } from './pages/Home'
 import { About, Application, Contact, Faq, Pariyatti, Resources } from './pages/Pages'
 
@@ -17,7 +20,26 @@ const titles: Record<string, [string, string]> = {
   '/contact-us': ['Contact us', 'ဆက်သွယ်ရန်'],
 }
 
+const AdminApp = lazy(() => import('./admin/AdminApp'))
+
 export default function App() {
+  useViewportMetrics()
+  return (
+    <Routes>
+      <Route
+        path="/admin/*"
+        element={
+          <Suspense fallback={<LoadingState label="Loading…" />}>
+            <AdminApp />
+          </Suspense>
+        }
+      />
+      <Route path="*" element={<PublicApp />} />
+    </Routes>
+  )
+}
+
+function PublicApp() {
   const { pathname, hash } = useLocation()
   const { language, t } = useLanguage()
   const previousPath = useRef(pathname)
@@ -29,7 +51,7 @@ export default function App() {
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView()
     else if (pathname !== previousPath.current) {
       window.scrollTo(0, 0)
-      main.current?.focus({ preventScroll: true })
+      focusWithoutScroll(main.current)
     }
     previousPath.current = pathname
   }, [pathname, hash, language, t])

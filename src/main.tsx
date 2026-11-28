@@ -1,6 +1,7 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
+import 'focus-visible'
 import '@fontsource-variable/dm-sans'
 import '@fontsource-variable/cormorant-garamond'
 import '@fontsource-variable/cormorant-garamond/wght-italic.css'
@@ -15,16 +16,13 @@ import './preferences.css'
 import './application.css'
 import App from './App'
 import { LanguageProvider } from './i18n'
-import { ThemeProvider } from './theme'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <BrowserRouter>
-      <ThemeProvider>
-        <LanguageProvider>
-          <App />
-        </LanguageProvider>
-      </ThemeProvider>
+      <LanguageProvider>
+        <App />
+      </LanguageProvider>
     </BrowserRouter>
   </React.StrictMode>,
 )

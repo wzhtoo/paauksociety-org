@@ -3,16 +3,13 @@ import type { UserEvent } from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import App from '../App'
 import { languages, LanguageProvider } from '../i18n'
-import { ThemeProvider } from '../theme'
 
 export function renderPage(path = '/') {
   return render(
     <MemoryRouter initialEntries={[path]}>
-      <ThemeProvider>
-        <LanguageProvider>
-          <App />
-        </LanguageProvider>
-      </ThemeProvider>
+      <LanguageProvider>
+        <App />
+      </LanguageProvider>
     </MemoryRouter>,
   )
 }

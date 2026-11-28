@@ -35,7 +35,7 @@ export function Home() {
             )}
           </p>
           <div className="flex flex-wrap items-center gap-5">
-            <Link to="/application" className="button button-cream">
+            <Link to="/application" className="button button-primary">
               {t('Begin your journey', 'တရားအားထုတ်ရန် လျှောက်ထားမည်')}
             </Link>
             <Link to="/about" className="hero-secondary">

@@ -1,0 +1,40 @@
+{
+  "roles": {
+    "administrator": [
+      "applications.read",
+      "applications.update",
+      "centres.read",
+      "centres.create",
+      "centres.update",
+      "team.read",
+      "team.manage",
+      "audit.read"
+    ],
+    "centre_manager": [
+      "applications.read",
+      "applications.update",
+      "centres.read",
+      "centres.update",
+      "audit.read"
+    ],
+    "reviewer": ["applications.read", "applications.update", "centres.read", "audit.read"]
+  },
+  "statuses": {
+    "submitted": { "label": "New", "tone": "blue", "next": ["reviewing", "cancelled"] },
+    "reviewing": {
+      "label": "In review",
+      "tone": "amber",
+      "next": ["approved", "waitlisted", "declined", "cancelled"]
+    },
+    "waitlisted": {
+      "label": "Waitlisted",
+      "tone": "purple",
+      "next": ["reviewing", "approved", "declined", "cancelled"]
+    },
+    "approved": { "label": "Approved", "tone": "green", "next": ["arrived", "cancelled"] },
+    "arrived": { "label": "Checked in", "tone": "green", "next": ["completed"] },
+    "completed": { "label": "Completed", "tone": "neutral", "next": [] },
+    "declined": { "label": "Declined", "tone": "red", "next": ["reviewing"] },
+    "cancelled": { "label": "Cancelled", "tone": "neutral", "next": ["reviewing"] }
+  }
+}

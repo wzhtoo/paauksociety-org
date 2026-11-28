@@ -2,12 +2,11 @@ import type { Config } from 'tailwindcss'
 
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
-  darkMode: 'class',
   theme: {
     extend: {
       colors: {
         wine: 'var(--color-wine)',
-        'wine-dark': 'var(--color-wine-dark)',
+        'wine-hover': 'var(--color-wine-hover)',
         gold: 'var(--color-gold)',
         ivory: 'var(--color-ivory)',
         ink: 'var(--color-ink)',

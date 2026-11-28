@@ -1,0 +1,49 @@
+/* Single colour source for the public site, application forms and staff workspace. */
+:root {
+  color-scheme: light;
+  --color-wine: #905039;
+  --color-wine-hover: #78422e;
+  --color-gold: #b68a42;
+  --color-ivory: #faf5e9;
+  --color-ink: #43362c;
+  --color-muted: #705e4c;
+  --color-accent: var(--color-wine);
+  --text-gold: #825725;
+  --muted-heading: #8c7152;
+  --color-on-accent: #fffaf1;
+  --surface: #fffbf3;
+  --surface-muted: #f3ead7;
+  --surface-raised: #f1e3c9;
+  --surface-input: #fffdf8;
+  --surface-hover: #eddfc3;
+  --surface-selected: #ead4a9;
+  --surface-highlight: #f2dfb9;
+  --surface-footer: #efe3cd;
+  --surface-disabled: #b19b85;
+  --header-bg: #fffbf3f7;
+  --border: #ddceb2;
+  --border-strong: #bca17a;
+  --form-error: #a13f38;
+  --shadow-subtle: 0 3px 15px #9973470d;
+  --shadow-button: 0 4px 16px #95543d20;
+  --shadow-card: 0 6px 28px #9973470d;
+  --shadow-menu: 0 12px 38px #9973472b;
+  --shadow-dialog: 0 25px 100px #99734738;
+  --overlay-dialog: #b18c5c73;
+  --hero-overlay:
+    linear-gradient(0deg, #fff7e9f5, #fff7e900 32%),
+    linear-gradient(90deg, #fff7e9fa 0%, #fff7e9eb 36%, #fff7e95c 100%);
+  --hero-overlay-mobile: linear-gradient(180deg, #fff7e9f5 0%, #fff7e9e6 58%, #f2dfb9f0 100%);
+  --page-overlay: linear-gradient(90deg, #fff7e9f5, #fff7e9e6 50%, #f2dfb9b3);
+  --auth-overlay: linear-gradient(180deg, #fff7e9f2, #f1e3c9f5);
+  --admin-green: #496948;
+  --admin-green-bg: #edf2df;
+  --admin-blue: #48657d;
+  --admin-blue-bg: #edf1f4;
+  --admin-amber: #805724;
+  --admin-amber-bg: #f9edcf;
+  --admin-purple: #795b7d;
+  --admin-purple-bg: #f3eaf0;
+  --admin-red: #a13f38;
+  --admin-red-bg: #f8e9df;
+}

@@ -1112,18 +1112,6 @@ export const translations: Record<string, Record<AdditionalLanguage, string>> = 
     si: 'භාෂාව',
     vi: 'Ngôn ngữ',
   },
-  'Switch to dark theme': {
-    zh: '切换深色模式',
-    th: 'เปลี่ยนเป็นธีมมืด',
-    si: 'අඳුරු තේමාවට මාරු වන්න',
-    vi: 'Chuyển sang giao diện tối',
-  },
-  'Switch to light theme': {
-    zh: '切换浅色模式',
-    th: 'เปลี่ยนเป็นธีมสว่าง',
-    si: 'ආලෝක තේමාවට මාරු වන්න',
-    vi: 'Chuyển sang giao diện sáng',
-  },
   '{count} question': {
     zh: '{count} 个问题',
     th: '{count} คำถาม',
@@ -1158,8 +1146,6 @@ export const translations: Record<string, Record<AdditionalLanguage, string>> = 
 
 export const myanmarControls: Record<string, string> = {
   Language: 'ဘာသာစကား',
-  'Switch to dark theme': 'အမှောင်အပြင်အဆင်သို့ ပြောင်းရန်',
-  'Switch to light theme': 'အလင်းအပြင်အဆင်သို့ ပြောင်းရန်',
   MONASTERY: 'ဘုန်းကြီးကျောင်း',
   'MEDITATION CENTRE': 'တရားရိပ်သာ',
   COMMUNITY: 'အသိုင်းအဝိုင်း',

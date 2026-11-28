@@ -32,11 +32,8 @@ html[lang='zh'] {
 .mobile-toggle:hover {
   background: var(--surface-hover);
 }
-.theme-toggle,
 .mobile-toggle {
   width: 44px;
-}
-.mobile-toggle {
   display: none;
 }
 .language-trigger {
@@ -64,7 +61,7 @@ html[lang='zh'] {
   border-radius: 10px;
   color: var(--color-ink);
   background: var(--surface);
-  box-shadow: 0 12px 38px #00000028;
+  box-shadow: var(--shadow-menu);
   scrollbar-width: thin;
 }
 .preference-panel-title {
@@ -114,11 +111,15 @@ html[lang='zh'] {
   .mobile-toggle {
     display: inline-flex;
   }
+  .site-header .brand {
+    min-width: 0;
+    flex: 1;
+  }
 }
 @media (max-width: 767px) {
   .site-header .container {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
     min-height: 80px;
     gap: 10px;
     padding-block: 12px;
@@ -142,15 +143,6 @@ html[lang='zh'] {
   }
   .header-controls {
     gap: 6px;
-  }
-  .preference-trigger,
-  .mobile-toggle {
-    min-height: 42px;
-    height: 42px;
-  }
-  .theme-toggle,
-  .mobile-toggle {
-    width: 40px;
   }
   .language-trigger {
     min-width: 66px;
@@ -176,10 +168,6 @@ html[lang='zh'] {
   }
   .header-controls {
     gap: 4px;
-  }
-  .theme-toggle,
-  .mobile-toggle {
-    width: 38px;
   }
   .language-trigger {
     min-width: 62px;

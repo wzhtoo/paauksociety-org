@@ -1,30 +1,3 @@
-:root {
-  --form-error: #a63036;
-}
-:root[data-theme='dark'] {
-  --form-error: #f1a5a8;
-}
-:root[data-theme='warm'] {
-  --color-ivory: #f4ead8;
-  --color-ink: #3e3026;
-  --color-muted: #73604d;
-  --surface: #fff8eb;
-  --surface-muted: #ede0c9;
-  --surface-raised: #eadeca;
-  --surface-input: #fffaf0;
-  --surface-hover: #e8d7bc;
-  --header-bg: #fbf1e0f7;
-  --border: #d9c7a9;
-  --border-strong: #bca27e;
-  --color-accent: #794832;
-  --color-gold: #a8783d;
-  --text-gold: #8b632e;
-  --muted-heading: #8d7156;
-}
-[data-theme='warm'] .site-footer {
-  background: #352c24;
-}
-
 /* The application shares the site's palette and typography. */
 .application-page {
   padding-bottom: 80px;
@@ -144,7 +117,7 @@
   flex-shrink: 0;
 }
 [aria-current='step'] .step-marker {
-  color: white;
+  color: var(--color-on-accent);
   background: var(--color-wine);
   border-color: var(--color-wine);
 }
@@ -193,7 +166,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--surface);
-  box-shadow: 0 6px 28px #30231504;
+  box-shadow: var(--shadow-card);
   overflow: hidden;
 }
 .application-card-header {
@@ -786,9 +759,7 @@
     size: A4;
     margin: 15mm;
   }
-  :root,
-  :root[data-theme='dark'],
-  :root[data-theme='warm'] {
+  :root {
     --color-ivory: white;
     --color-ink: #111;
     --color-muted: #444;
