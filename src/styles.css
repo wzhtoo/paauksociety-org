@@ -89,11 +89,12 @@ input,
 summary {
   outline-offset: 5px;
 }
-:focus-visible {
-  outline: 2px solid var(--color-gold);
-}
 :focus {
   outline: 2px solid var(--color-gold);
+}
+/* The shared polyfill also distinguishes pointer/keyboard input on older Safari. */
+[data-js-focus-visible] :focus:not([data-focus-visible-added]) {
+  outline: none;
 }
 main:focus {
   outline: none;

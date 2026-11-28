@@ -7,6 +7,8 @@ const assets = path.resolve('dist/assets')
 const files = fs.readdirSync(assets)
 const failures = []
 let hasViewportFallback = false
+let hasKeyboardFocus = false
+let hasPointerFocusReset = false
 const adminGuards = {
   fullWidth: false,
   noMobileOffset: false,
@@ -29,6 +31,14 @@ for (const file of files.filter((name) => name.endsWith('.css'))) {
         if (declaration.value.includes('100vh')) hasViewportFallback = true
       })
     const is = (selector) => rule.selectors.includes(selector)
+    if (is(':focus'))
+      rule.walkDecls('outline', (declaration) => {
+        if (declaration.value.includes('2px')) hasKeyboardFocus = true
+      })
+    if (is('[data-js-focus-visible] :focus:not([data-focus-visible-added])'))
+      rule.walkDecls('outline', (declaration) => {
+        if (['none', '0'].includes(declaration.value)) hasPointerFocusReset = true
+      })
     if (is('.admin-app'))
       rule.walkDecls('width', (declaration) => {
         if (declaration.value === '100%') adminGuards.fullWidth = true
@@ -53,6 +63,8 @@ for (const file of files.filter((name) => name.endsWith('.css'))) {
   })
 }
 if (!hasViewportFallback) failures.push('Generated mobile navigation is missing its vh fallback.')
+if (!hasKeyboardFocus || !hasPointerFocusReset)
+  failures.push('Generated CSS must preserve keyboard focus and suppress pointer-only focus rings.')
 for (const [guard, passed] of Object.entries(adminGuards)) {
   if (!passed) failures.push(`Generated admin CSS is missing its mobile safeguard: ${guard}.`)
 }

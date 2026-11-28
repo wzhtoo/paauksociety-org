@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, vi } from 'vitest'
 import { cleanup } from '@testing-library/react'
+import 'focus-visible'
 
 beforeEach(() => {
   localStorage.clear()

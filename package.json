@@ -26,6 +26,7 @@
     "@fontsource/noto-sans-sinhala": "^5.3.0",
     "@fontsource/noto-sans-thai": "^5.3.0",
     "@supabase/supabase-js": "^2.119.2",
+    "focus-visible": "^5.2.1",
     "lucide-react": "^0.468.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
