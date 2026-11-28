@@ -17,6 +17,7 @@ These rules apply to every change in this repository, including future batches.
 - Define each permission, API contract, and product configuration in one authoritative module. Consumers must import it rather than maintain their own copies.
 - Existing owners: `src/content.ts` for society/contact/navigation content; `src/i18n.tsx` for supported languages; `src/locales/catalogue.ts` for shared translations; `src/theme.tsx` for theme behavior; and `src/application/schema.ts` for application fields and validation.
 - Application translations belong in `src/application/messages.ts` and are accessed through `src/application/copy.ts`.
+- Admin repository contracts/types belong in `src/admin/domain.ts`; role permissions and status transitions in `src/admin/policy.json`. `scripts/admin-policy.mjs` generates the corresponding initial SQL policy; builds reject drift. Database RLS and guarded RPCs enforce permissions independently of UI visibility. Admin feature copy belongs in `src/admin/copy.ts`; shared preferences remain owned by their existing providers.
 - Browser support targets are owned by `package.json` (`browserslist`). Vite's JavaScript/CSS builds and Autoprefixer must use that policy. Keep Tailwind on the 3.4 line while iOS 14.5/15 support is required; Tailwind 4's Safari 16.4 floor is incompatible with that policy. Shared native-API fallbacks live in `src/lib/browser.ts`.
 - When changing theme initialization, keep the pre-paint initialization in `index.html` consistent with the theme owner. Consolidate duplicated rules when changing that implementation.
 - When a backend is introduced, establish shared request/response schemas and a canonical server permission policy before implementing consumers. Do not invent a second contract in UI components.
@@ -295,3 +296,15 @@ Domain ချိတ်ခြင်းနှင့် form data ချိတ်�
 5. နောင် batch တိုင်းတွင် ဤဖိုင်၏ DRY၊ Single Source of Truth၊ reusable components၊ separation of concerns နှင့် duplicate audit rules ကို ဆက်လိုက်နာမည်။
 
 ဤစာတမ်းရေးသည့်အချိန်တွင် ဆက်လိုအပ်နေသည့်အရာများမှာ **မူရင်းတာဝန်ခံအတည်ပြုမှု၊ repo ရှိမရှိနှင့် access၊ DNS/hosting/email dependency အတည်ပြုမှု၊ backup/restore၊ legacy URL/SEO ပြင်ဆင်မှုနှင့် launch စမ်းသပ်မှု** တို့ဖြစ်သည်။ Subdomain/main domain ချိတ်ဆက်ခြင်း၊ API submission integration နှင့် account ownership လွှဲပြောင်းခြင်းတို့ကို မဆောင်ရွက်ရသေးပါ။
+
+## Admin panel branch — ၂၀၂၆ နိုဝင်ဘာ ၂၈
+
+အသုံးပြုသူ၏ တောင်းဆိုချက်အရ `feat/admin-panel` branch ကို ခွဲ၍ လက်ရှိ theme နှင့် ကိုက်ညီသော staff header/sidebar/footer၊ dashboard၊ application review/notes/manual intake/CSV၊ meditation centre management၊ scoped staff permissions နှင့် automatic activity log ကို ထည့်ထားသည်။ Main branch သို့ merge မလုပ်ထားပါ။
+
+Backend ရွေးချယ်မှုမှာ နောက်ဆုံးအသုံးပြုသူအတည်ပြုချက်အရ **Supabase** ဖြစ်သည်။ Neon/Render သို့ code migration မပြုလုပ်ထားပါ။ အသုံးပြုသူတွင် Supabase project မရှိသေးသဖြင့် project ဖန်တီးခြင်းမှ live activation အထိ [Supabase setup လမ်းညွှန်](supabase/README.md) တွင် အဆင့်ဆင့်ရေးထားသည်။
+
+Demo နှင့် live persistence ကို repository interface တစ်ခုတည်းမှ ခွဲထားသည်။ Demo သည် memory-only synthetic data ဖြစ်ပြီး live sign-in သည် configuration နှင့် active staff identity လိုသည်။ RLS/guarded SQL functions က centre scope၊ status transitions၊ optimistic revisions၊ capacity နှင့် audit ကို server ဘက်မှ စစ်သည်။ Roles/statuses ကို shared policy source မှ generate လုပ်ထားသည်။ UI သည် shared preferences၊ application field definitions နှင့် reusable form/table/modal patterns ကို ပြန်သုံးထားသည်။
+
+Public worksheet နှင့် မူရင်း official portal ကို database အသစ်သို့ အလိုအလျောက် ချိတ်ထားခြင်း မရှိပါ။ Live project provisioning၊ real credentials/email flow၊ device/visual browser QA နှင့် official portal integration တို့သည် သီးခြားအတည်ပြုရန် ကျန်ရှိသည်။ Setup အဆင့်များ၊ API/schema owners နှင့် လက်ရှိ feature limits အတွက် အထက်ပါ setup guide ကို authoritative reference အဖြစ် အသုံးပြုမည်။
+
+ဤ batch တွင် `npm.cmd test` မှ frontend/existing-feature tests ၇၃ ခုနှင့် PostgreSQL WASM database tests ၁၈ ခု စုစုပေါင်း **၉၁ ခု** အောင်မြင်သည်။ `npm.cmd run build` မှ TypeScript၊ shared policy consistency နှင့် older-browser artifact checks အောင်မြင်သည်။ Local `/admin/demo` HTTP response ကို စစ်ထားပြီး browser host မရသောကြောင့် visual/device QA ပြီးစီးကြောင်း မဆိုလိုပါ။

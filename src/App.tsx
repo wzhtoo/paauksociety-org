@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { lazy, Suspense, useEffect, useRef } from 'react'
 import { Link, Route, Routes, useLocation } from 'react-router'
 import { Footer, Header, PageIntro } from './components'
 import { useLanguage } from './i18n'
@@ -17,7 +17,31 @@ const titles: Record<string, [string, string]> = {
   '/contact-us': ['Contact us', 'ဆက်သွယ်ရန်'],
 }
 
+const AdminApp = lazy(() => import('./admin/AdminApp'))
+
 export default function App() {
+  return (
+    <Routes>
+      <Route
+        path="/admin/*"
+        element={
+          <Suspense
+            fallback={
+              <div className="container py-20" role="status">
+                Loading…
+              </div>
+            }
+          >
+            <AdminApp />
+          </Suspense>
+        }
+      />
+      <Route path="*" element={<PublicApp />} />
+    </Routes>
+  )
+}
+
+function PublicApp() {
   const { pathname, hash } = useLocation()
   const { language, t } = useLanguage()
   const previousPath = useRef(pathname)

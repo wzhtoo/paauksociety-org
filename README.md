@@ -88,3 +88,9 @@ Import `wzhtoo/paauksociety-org` from GitHub, select the **Vite** framework pres
 The root `vercel.json` supplies the SPA rewrite required for direct links and refreshes on routes such as `/application`, `/faq`, and `/contact`. After deployment, open and refresh these routes to verify routing. Official reference: [Vite SPAs on Vercel](https://vercel.com/docs/frameworks/frontend/vite#using-vite-to-make-spas).
 
 For connecting the original `paauksociety.org` domain, see the detailed Burmese guide in [PROJECT_HISTORY.md](PROJECT_HISTORY.md). It covers ownership and repository checks, backups, subdomain review, DNS and email dependencies, legacy URLs, application/CMS integration, launch checks, and rollback. These are planned operations; documenting them does not change the original website or its services.
+
+## Admin workspace
+
+The `feat/admin-panel` branch adds a separate staff workspace at `/admin` and a clearly labelled, memory-only demo at `/admin/demo`. It shares the public site's Light/Dark/Warm preferences and language controls. It includes application triage and notes, manual intake, filtered CSV export, centre capacity/admissions management, scoped staff access, and an automatic audit log. The admin bundle loads separately from the public website.
+
+Live persistence uses Supabase Auth, PostgreSQL RLS and guarded transactional RPCs. No project, credentials, default admin password or production records are included. Follow the [Burmese setup guide](supabase/README.md) to create a project, apply migrations, bootstrap the first staff account, and configure local/Vercel environments. Until then, staff sign-in is unavailable and the demo remains usable. The existing public worksheet and official application portal are not automatically connected to this database.
