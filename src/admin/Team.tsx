@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ShieldCheck, UserPlus } from 'lucide-react'
 import { Modal } from '../ui/Modal'
+import { DataTable } from '../ui/DataTable'
 import { useAdmin } from './context'
 import { useAdminText } from './copy'
 import { can, roles } from './domain'
@@ -160,62 +161,67 @@ export function Team() {
           {a('Add staff access')}
         </button>
       </PageHeading>
-      <div className="admin-panel admin-table-scroll">
-        <table className="admin-table">
-          <caption className="sr-only">{a('Team & access')}</caption>
-          <thead>
-            <tr>
-              <th>{a('Full name')}</th>
-              <th>{a('Role')}</th>
-              <th>{a('Assigned centres')}</th>
-              <th>{a('Status')}</th>
-              <th>
-                <span className="sr-only">{a('Manage access')}</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {data.staff.map((staff) => (
-              <tr key={staff.user_id}>
-                <td>
-                  <div className="admin-person">
-                    <Avatar name={staff.full_name} small />
-                    <div>
-                      <strong>{staff.full_name}</strong>
-                      <span>{staff.email}</span>
-                    </div>
+      <div className="admin-panel">
+        <DataTable
+          label={a('Team & access')}
+          items={data.staff}
+          rowKey={(staff) => staff.user_id}
+          columns={[
+            {
+              key: 'person',
+              label: a('Full name'),
+              primary: true,
+              render: (staff) => (
+                <div className="admin-person">
+                  <Avatar name={staff.full_name} small />
+                  <div>
+                    <strong className="data-cell-title">{staff.full_name}</strong>
+                    <span>{staff.email}</span>
                   </div>
-                </td>
-                <td>
-                  <span className="admin-role">
-                    <ShieldCheck size={15} />
-                    {a(roles[staff.role])}
-                  </span>
-                </td>
-                <td>
-                  {staff.role === 'administrator'
-                    ? a('All centres')
-                    : data.centres
-                        .filter((centre) => staff.centre_ids.includes(centre.id))
-                        .map((centre) => centre.name)
-                        .join(', ')}
-                </td>
-                <td>
-                  <StatusBadge status={staff.active ? 'active' : 'suspended'} />
-                </td>
-                <td>
-                  {staff.user_id === profile.user_id ? (
-                    <span className="admin-muted">{a('You', 'သင်')}</span>
-                  ) : (
-                    <button className="admin-text-link" onClick={() => setEdit(staff)}>
-                      {a('Edit access')}
-                    </button>
-                  )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+                </div>
+              ),
+            },
+            {
+              key: 'role',
+              label: a('Role'),
+              render: (staff) => (
+                <span className="admin-role">
+                  <ShieldCheck size={15} />
+                  {a(roles[staff.role])}
+                </span>
+              ),
+            },
+            {
+              key: 'centres',
+              label: a('Assigned centres'),
+              render: (staff) =>
+                staff.role === 'administrator'
+                  ? a('All centres')
+                  : data.centres
+                      .filter((centre) => staff.centre_ids.includes(centre.id))
+                      .map((centre) => centre.name)
+                      .join(', '),
+            },
+            {
+              key: 'status',
+              label: a('Status'),
+              render: (staff) => <StatusBadge status={staff.active ? 'active' : 'suspended'} />,
+            },
+            {
+              key: 'access',
+              label: a('Manage access'),
+              action: true,
+              render: (staff) =>
+                staff.user_id === profile.user_id ? (
+                  <span className="admin-muted">{a('You', 'သင်')}</span>
+                ) : (
+                  <button className="admin-text-link" onClick={() => setEdit(staff)}>
+                    {a('Edit access')}
+                  </button>
+                ),
+            },
+          ]}
+        />
       </div>
       <div className="admin-permission-cards">
         {Object.entries(roles).map(([role, label]) => (

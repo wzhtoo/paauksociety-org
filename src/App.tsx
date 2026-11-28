@@ -2,6 +2,8 @@ import { lazy, Suspense, useEffect, useRef } from 'react'
 import { Link, Route, Routes, useLocation } from 'react-router'
 import { Footer, Header, PageIntro } from './components'
 import { useLanguage } from './i18n'
+import { focusWithoutScroll } from './lib/browser'
+import { LoadingState } from './ui/LoadingState'
 import { Home } from './pages/Home'
 import { About, Application, Contact, Faq, Pariyatti, Resources } from './pages/Pages'
 
@@ -25,13 +27,7 @@ export default function App() {
       <Route
         path="/admin/*"
         element={
-          <Suspense
-            fallback={
-              <div className="container py-20" role="status">
-                Loading…
-              </div>
-            }
-          >
+          <Suspense fallback={<LoadingState label="Loading…" />}>
             <AdminApp />
           </Suspense>
         }
@@ -53,7 +49,7 @@ function PublicApp() {
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView()
     else if (pathname !== previousPath.current) {
       window.scrollTo(0, 0)
-      main.current?.focus({ preventScroll: true })
+      focusWithoutScroll(main.current)
     }
     previousPath.current = pathname
   }, [pathname, hash, language, t])

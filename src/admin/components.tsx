@@ -1,6 +1,7 @@
 import { cloneElement, isValidElement, useId, useState } from 'react'
 import type { ReactElement, ReactNode } from 'react'
 import { Link } from 'react-router'
+import { DataTable } from '../ui/DataTable'
 import { CheckCircle2, FileText, X } from 'lucide-react'
 import { useLanguage } from '../i18n'
 import { useAdminText, errorText } from './copy'
@@ -186,62 +187,73 @@ export function ApplicationTable({ items, base }: { items: Application[]; base: 
   const a = useAdminText()
   const { language } = useLanguage()
   return (
-    <div className="admin-table-scroll">
-      <table className="admin-table">
-        <caption className="sr-only">{a('Applications')}</caption>
-        <thead>
-          <tr>
-            <th>{a('Applicant')}</th>
-            <th>{a('Centre')}</th>
-            <th>{a('Stay dates')}</th>
-            <th>{a('Status')}</th>
-            <th>
-              <span className="sr-only">{a('Review')}</span>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {items.map((item) => (
-            <tr key={item.id}>
-              <td>
-                <div className="admin-person">
-                  <Avatar name={item.full_name} small />
-                  <div>
-                    <Link to={`${base}/applications/${item.id}`} className="admin-person-name">
-                      {item.full_name}
-                    </Link>
-                    <span>
-                      {item.reference} <span aria-hidden="true">·</span> {item.country}
-                    </span>
-                  </div>
-                </div>
-              </td>
-              <td>{data.centres.find((centre) => centre.id === item.centre_id)?.name ?? '—'}</td>
-              <td>
-                <span className="admin-date-range">
-                  {dateLabel(item.arrival, language)} – {dateLabel(item.departure, language)}
-                </span>
-                <span className="admin-table-secondary">
-                  {new Date(item.arrival).getUTCFullYear()}
-                </span>
-              </td>
-              <td>
-                <StatusBadge status={item.status} />
-              </td>
-              <td>
+    <DataTable
+      label={a('Applications')}
+      items={items}
+      rowKey={(item) => item.id}
+      columns={[
+        {
+          key: 'applicant',
+          label: a('Applicant'),
+          primary: true,
+          render: (item) => (
+            <div className="admin-person">
+              <Avatar name={item.full_name} small />
+              <div>
                 <Link
-                  className="admin-review-link"
                   to={`${base}/applications/${item.id}`}
-                  aria-label={`${a('Review')} ${item.full_name}`}
+                  className="admin-person-name data-cell-title"
                 >
-                  {a('Review')}
+                  {item.full_name}
                 </Link>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+                <span>
+                  {item.reference} <span aria-hidden="true">·</span> {item.country}
+                </span>
+              </div>
+            </div>
+          ),
+        },
+        {
+          key: 'centre',
+          label: a('Centre'),
+          render: (item) =>
+            data.centres.find((centre) => centre.id === item.centre_id)?.name ?? '—',
+        },
+        {
+          key: 'stay',
+          label: a('Stay dates'),
+          render: (item) => (
+            <>
+              <span className="admin-date-range data-cell-wrap">
+                {dateLabel(item.arrival, language)} – {dateLabel(item.departure, language)}
+              </span>
+              <span className="admin-table-secondary">
+                {new Date(item.arrival).getUTCFullYear()}
+              </span>
+            </>
+          ),
+        },
+        {
+          key: 'status',
+          label: a('Status'),
+          render: (item) => <StatusBadge status={item.status} />,
+        },
+        {
+          key: 'review',
+          label: a('Review'),
+          action: true,
+          render: (item) => (
+            <Link
+              className="admin-review-link"
+              to={`${base}/applications/${item.id}`}
+              aria-label={`${a('Review')} ${item.full_name}`}
+            >
+              {a('Review')}
+            </Link>
+          ),
+        },
+      ]}
+    />
   )
 }
 export function Pagination({

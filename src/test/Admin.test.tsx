@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { screen, within, waitFor } from '@testing-library/react'
+import { act, screen, within, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { renderPage, chooseLanguage } from './support'
 import { createDemoRepository, demoUser } from '../admin/demo'
@@ -19,6 +19,68 @@ vi.mock('../admin/supabase', () => ({
 }))
 
 describe('admin workspace', () => {
+  it.each([320, 375, 414])(
+    'keeps one semantic application table at a %s px phone width',
+    async (width) => {
+      vi.stubGlobal('innerWidth', width)
+      vi.stubGlobal('innerHeight', 667)
+      vi.stubGlobal('visualViewport', undefined)
+      renderPage('/admin/demo')
+      const table = await screen.findByRole('table', { name: 'Applications' })
+      expect(screen.getAllByRole('table', { name: 'Applications' })).toHaveLength(1)
+      expect(within(table).getAllByRole('row')).toHaveLength(6)
+      expect(within(table).getAllByRole('columnheader')).toHaveLength(5)
+      expect(document.documentElement.style.getPropertyValue('--workspace-viewport-height')).toBe(
+        '667px',
+      )
+      expect(within(table).getByRole('link', { name: 'Review May Thiri' })).toBeTruthy()
+    },
+  )
+
+  it('opens a left navigation drawer, follows a link and releases the iOS scroll lock', async () => {
+    const user = userEvent.setup()
+    renderPage('/admin/demo')
+    await screen.findByRole('heading', { name: 'Welcome back.' })
+    await user.click(screen.getByRole('button', { name: 'Open navigation' }))
+    const menu = screen.getByRole('dialog', { name: 'Administration' })
+    expect(menu.parentElement?.classList.contains('is-start')).toBe(true)
+    expect(document.body.style.position).toBe('fixed')
+    await user.click(within(menu).getByRole('link', { name: 'Meditation centres' }))
+    expect(await screen.findByRole('heading', { name: 'Meditation centres' })).toBeTruthy()
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(document.body.style.position).toBe('')
+  })
+
+  it('updates dialog height when the phone keyboard changes the visual viewport', async () => {
+    const viewport = new EventTarget()
+    Object.assign(viewport, { width: 375, height: 667, offsetLeft: 0, offsetTop: 0 })
+    vi.stubGlobal('visualViewport', viewport)
+    const user = userEvent.setup()
+    const view = renderPage('/admin/demo/applications/sample-1')
+    const dialog = await screen.findByRole('dialog', { name: 'Application details' })
+    Object.assign(viewport, { height: 335, offsetTop: 30 })
+    act(() => {
+      viewport.dispatchEvent(new Event('resize'))
+    })
+    expect(document.documentElement.style.getPropertyValue('--workspace-viewport-height')).toBe(
+      '335px',
+    )
+    expect(document.documentElement.style.getPropertyValue('--workspace-viewport-top')).toBe('30px')
+    await user.click(within(dialog).getByRole('button', { name: 'Close' }))
+    expect(screen.queryByRole('dialog')).toBeNull()
+    view.unmount()
+    expect(document.documentElement.style.getPropertyValue('--workspace-viewport-height')).toBe('')
+  })
+
+  it('reuses the same responsive table for staff access', async () => {
+    renderPage('/admin/demo/team')
+    const table = await screen.findByRole('table', { name: 'Team & access' })
+    expect(within(table).getAllByRole('row')).toHaveLength(4)
+    expect(within(table).getAllByRole('columnheader')).toHaveLength(5)
+    expect(within(table).getAllByRole('cell')).toHaveLength(15)
+    expect(table.querySelectorAll('.data-cell-label[aria-hidden="true"]')).toHaveLength(15)
+  })
+
   it('keeps live staff access behind sign-in and clearly separates the demo', async () => {
     renderPage('/admin')
     expect(await screen.findByRole('heading', { name: 'Welcome back.' })).toBeTruthy()

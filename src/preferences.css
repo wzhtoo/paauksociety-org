@@ -1,5 +1,14 @@
 /* Script-specific typefaces keep translated headings and body text readable. */
 /* This file also owns header preference controls across all breakpoints. */
+.admin-header .preference-trigger,
+.admin-auth-side .preference-trigger {
+  min-height: 44px;
+  height: 44px;
+}
+.admin-header .theme-toggle,
+.admin-auth-side .theme-toggle {
+  width: 44px;
+}
 html[lang='zh'] {
   --font-sans: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif;
   --font-serif: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif;

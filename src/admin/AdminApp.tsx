@@ -4,6 +4,8 @@ import { Link, Navigate, Route, Routes, useLocation, useNavigate } from 'react-r
 import type { Session } from '@supabase/supabase-js'
 import { Eye, EyeOff, LockKeyhole, ShieldCheck } from 'lucide-react'
 import { LanguagePicker, ThemeToggle } from '../Preferences'
+import { useViewportMetrics } from '../ui/useViewportMetrics'
+import { LoadingState } from '../ui/LoadingState'
 import { AdminLayout } from './AdminLayout'
 import { AdminProvider } from './context'
 import { useAdminText } from './copy'
@@ -376,20 +378,11 @@ function Live() {
       setProfile(null)
     } else setFailed(true)
   }
-  if (checking)
-    return (
-      <div className="admin-state" role="status">
-        {a('Loading workspace…')}
-      </div>
-    )
+  if (checking) return <LoadingState label={a('Loading workspace…')} />
   if (pathname === '/admin/reset-password') return <PasswordReset session={session} />
   if (!session) return <Login />
   if (profileLoading || (!profile && !failed))
-    return (
-      <div className="admin-state" role="status">
-        {a('Loading workspace…')}
-      </div>
-    )
+    return <LoadingState label={a('Loading workspace…')} />
   if (failed || !profile?.active)
     return (
       <AuthFrame>
@@ -415,6 +408,7 @@ function Live() {
   )
 }
 export default function AdminApp() {
+  useViewportMetrics()
   return (
     <Routes>
       <Route path="demo/*" element={<Demo />} />

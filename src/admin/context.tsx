@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import type { AdminRepository, AdminSnapshot, Staff } from './domain'
 import { errorText } from './copy'
 import { useAdminText } from './copy'
+import { LoadingState } from '../ui/LoadingState'
 
 type AdminContextValue = {
   data: AdminSnapshot
@@ -91,13 +92,7 @@ export function AdminProvider({
       </div>
     )
   }
-  if (!data)
-    return (
-      <div className="admin-state" role="status">
-        <span className="admin-spinner" />
-        {a('Loading workspace…')}
-      </div>
-    )
+  if (!data) return <LoadingState label={a('Loading workspace…')} />
   const currentProfile = data.staff.find((staff) => staff.user_id === profile.user_id) ?? {
     ...profile,
     active: false,

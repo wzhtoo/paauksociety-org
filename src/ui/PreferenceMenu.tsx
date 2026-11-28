@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { Check } from 'lucide-react'
+import { focusWithoutScroll, subscribeViewport, viewportBounds } from '../lib/browser'
 
 type Option<T extends string> = {
   value: T
@@ -24,20 +25,28 @@ type Props<T extends string> = {
 
 export function preferenceMenuPosition(
   rect: { right: number; bottom: number },
-  viewport: { width: number; height: number },
+  viewport: { width: number; height: number; left?: number; top?: number },
   preferredWidth = 264,
 ) {
   const margin = 12
-  const width = Math.min(
-    viewport.width < 768 ? viewport.width - margin * 2 : preferredWidth,
-    viewport.width - margin * 2,
+  const x = viewport.left ?? 0
+  const y = viewport.top ?? 0
+  const width = Math.max(
+    0,
+    Math.min(
+      viewport.width < 768 ? viewport.width - margin * 2 : preferredWidth,
+      viewport.width - margin * 2,
+    ),
   )
-  const top = Math.min(Math.max(margin, rect.bottom + 8), Math.max(margin, viewport.height - 80))
+  const top = Math.min(
+    Math.max(y + margin, rect.bottom + 8),
+    Math.max(y + margin, y + viewport.height - 80),
+  )
   const left =
     viewport.width < 768
-      ? margin
-      : Math.max(margin, Math.min(rect.right - width, viewport.width - width - margin))
-  return { width, top, left, maxHeight: Math.max(44, viewport.height - top - margin) }
+      ? x + margin
+      : Math.max(x + margin, Math.min(rect.right - width, x + viewport.width - width - margin))
+  return { width, top, left, maxHeight: Math.max(0, y + viewport.height - top - margin) }
 }
 
 /** Shared keyboard, focus, dismissal, and viewport bounds for header preferences. */
@@ -60,7 +69,7 @@ export function PreferenceMenu<T extends string>({
   const search = useRef({ value: '', time: 0 })
   const close = (restoreFocus = true) => {
     setOpen(false)
-    if (restoreFocus) trigger.current?.focus({ preventScroll: true })
+    if (restoreFocus) focusWithoutScroll(trigger.current)
   }
   useLayoutEffect(() => {
     if (!open) {
@@ -69,11 +78,7 @@ export function PreferenceMenu<T extends string>({
     }
     if (!trigger.current) return
     setPosition(
-      preferenceMenuPosition(
-        trigger.current.getBoundingClientRect(),
-        { width: window.innerWidth, height: window.innerHeight },
-        width,
-      ),
+      preferenceMenuPosition(trigger.current.getBoundingClientRect(), viewportBounds(), width),
     )
   }, [open, width])
   useLayoutEffect(() => {
@@ -88,7 +93,7 @@ export function PreferenceMenu<T extends string>({
         : initialFocus.current === 'last'
           ? buttons[buttons.length - 1]
           : selected
-    target?.focus({ preventScroll: true })
+    focusWithoutScroll(target)
     target?.scrollIntoView?.({ block: 'nearest' })
     initialFocus.current = 'selected'
   }, [open, position, value])
@@ -100,10 +105,10 @@ export function PreferenceMenu<T extends string>({
     }
     const onResize = () => setOpen(false)
     document.addEventListener('pointerdown', outside)
-    window.addEventListener('resize', onResize)
+    const unsubscribe = subscribeViewport(onResize)
     return () => {
       document.removeEventListener('pointerdown', outside)
-      window.removeEventListener('resize', onResize)
+      unsubscribe()
     }
   }, [open])
 

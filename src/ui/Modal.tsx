@@ -2,6 +2,7 @@ import { useEffect, useId, useRef } from 'react'
 import type { ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
+import { focusWithoutScroll, lockPageScroll } from '../lib/browser'
 
 export function Modal({
   title,
@@ -9,12 +10,14 @@ export function Modal({
   onClose,
   children,
   drawer = false,
+  placement = 'end',
 }: {
   title: string
   closeLabel: string
   onClose: () => void
   children: ReactNode
   drawer?: boolean
+  placement?: 'start' | 'end'
 }) {
   const titleId = useId()
   const panel = useRef<HTMLDivElement>(null)
@@ -24,9 +27,8 @@ export function Modal({
   }, [onClose])
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null
-    const overflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    panel.current?.focus()
+    const unlock = lockPageScroll()
+    focusWithoutScroll(panel.current)
     const keydown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault()
@@ -46,7 +48,7 @@ export function Modal({
       const last = elements[elements.length - 1]
       if (!first) {
         event.preventDefault()
-        panel.current?.focus()
+        focusWithoutScroll(panel.current)
       } else if (
         event.shiftKey &&
         (document.activeElement === first || document.activeElement === panel.current)
@@ -63,14 +65,14 @@ export function Modal({
     }
     document.addEventListener('keydown', keydown)
     return () => {
-      document.body.style.overflow = overflow
+      unlock()
       document.removeEventListener('keydown', keydown)
-      if (previous?.isConnected) previous.focus()
+      if (previous?.isConnected) focusWithoutScroll(previous)
     }
   }, [])
   return createPortal(
     <div
-      className={`ui-modal-backdrop${drawer ? ' is-drawer' : ''}`}
+      className={`ui-modal-backdrop${drawer ? ' is-drawer' : ''}${placement === 'start' ? ' is-start' : ''}`}
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose()
       }}

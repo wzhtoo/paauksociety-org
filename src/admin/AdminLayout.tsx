@@ -16,6 +16,7 @@ import {
 import { LanguagePicker, ThemeToggle } from '../Preferences'
 import { Modal } from '../ui/Modal'
 import { useLanguage } from '../i18n'
+import { focusWithoutScroll } from '../lib/browser'
 import { can, dateLabel, roles } from './domain'
 import { useAdmin } from './context'
 import { useAdminText } from './copy'
@@ -36,6 +37,15 @@ export function AdminLayout({ base, onSignOut }: { base: string; onSignOut: () =
   const navigate = useNavigate()
   const [menu, setMenu] = useState(false)
   const main = useRef<HTMLElement>(null)
+  const sidebar = useRef<HTMLElement>(null)
+  useEffect(() => {
+    if (!menu) return
+    const onResize = () => {
+      if (sidebar.current && getComputedStyle(sidebar.current).display !== 'none') setMenu(false)
+    }
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [menu])
   const page =
     navigation.find((item) => item.path && pathname.startsWith(base + item.path)) ?? navigation[0]
   const previous = useRef(page.path)
@@ -43,7 +53,7 @@ export function AdminLayout({ base, onSignOut }: { base: string; onSignOut: () =
   useEffect(() => {
     document.title = `${a(page.label)} · Pa-Auk Administration`
     if (previous.current !== page.path && !document.querySelector('[role="dialog"]')) {
-      main.current?.focus({ preventScroll: true })
+      focusWithoutScroll(main.current)
       window.scrollTo(0, 0)
     }
     previous.current = page.path
@@ -107,13 +117,16 @@ export function AdminLayout({ base, onSignOut }: { base: string; onSignOut: () =
       <a className="skip-link" href="#admin-main">
         {a('Skip to content', 'အကြောင်းအရာသို့ ကျော်ရန်')}
       </a>
-      <aside className="admin-sidebar">{nav}</aside>
+      <aside ref={sidebar} className="admin-sidebar">
+        {nav}
+      </aside>
       {menu && (
         <Modal
           title={a('Administration')}
           closeLabel={a('Close')}
           onClose={() => setMenu(false)}
           drawer
+          placement="start"
         >
           <div className="admin-mobile-nav">{nav}</div>
         </Modal>

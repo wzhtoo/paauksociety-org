@@ -130,3 +130,20 @@ Administrator က ကိုယ့် account ၏ role/access ကို ဤ panel
 - `npm.cmd test` သည် existing/frontend tests နှင့် actual SQL migrations ကို PostgreSQL WASM တွင် စမ်းသည့် database tests ကို run သည်။ Local SQL tests က Supabase JWT boundary ကို simulate လုပ်သဖြင့် hosted integration test အစား မထိုးပါ။
 - `npm.cmd run build` သည် policy consistency၊ TypeScript၊ production assets နှင့် older-browser CSS/polyfill checks ကို စစ်သည်။
 - Migration များ production တွင် apply လုပ်ပြီးနောက် အဟောင်း migrations ကို ပြန်ရေးပြီး rerun မလုပ်ရ။ Policy ပြောင်းလျှင် source/baseline ကို update လုပ်ပြီး ရှိပြီးသား database အတွက် သီးခြား **incremental migration** တစ်ခု ထည့်ရမည်။ Applicant records ကို reset မလုပ်ရ။
+
+## ၁၂။ Mobile နှင့် iPhone 7 စမ်းသပ်ရန်
+
+Browser support version များအတွက် [README browser policy](../README.md#browser-compatibility) နှင့် `package.json` ၏ `browserslist` ကို ကြည့်ပါ။ iPhone 7 တွင် iOS 15/Safari ကို ရည်မှန်းထားသည်။ Dev mode ထက် production build ကို actual device ပေါ်တွင် စမ်းခြင်းက deployed code ၏ polyfills နှင့် CSS transforms ကို ပိုမှန်ကန်စွာ စစ်နိုင်သည်။
+
+Mobile view တွင် application/staff table တစ်ခုတည်းကို cards ပုံစံပြောင်းပြသည်။ Shared UI နှင့် browser fallback owners ကို `PROJECT_HISTORY.md` တွင် မှတ်ထားသည်။ CSS အကျယ်ကို တင်းကျပ်စွာ ချုံ့ခြင်း သို့မဟုတ် browser zoom ပိတ်ခြင်း မသုံးပါ။
+
+| အရွယ်/အခြေအနေ | လက်တွေ့စမ်းရန် |
+| --- | --- |
+| 320px၊ 375 × 667၊ 414px portrait | ဘေးသို့ page တစ်ခုလုံး မချဲ့ထွက်ခြင်း၊ dashboard/card စာသားမပျောက်ခြင်း၊ header controls အရွယ်နှင့် လုပ်ဆောင်ချက်များ။ |
+| iPhone 7 landscape | Menu နှင့် detail drawer အတွင်း scroll လုပ်၍ footer/actions ထိ ရောက်ခြင်း။ |
+| Myanmar နှင့် အခြားဘာသာစကားများ | Labels၊ အမည်/အီးမေးလ်အရှည်၊ status နှင့် header alignment ကို light/dark/warm တိုင်းတွင် စစ်ရန်။ |
+| Form field ကို focus လုပ်၍ keyboard ပေါ်လာချိန် | Input စာလုံး 16px နှင့် အထက်ရှိခြင်း၊ modal အတွင်း Save/Cancel ကို scroll ဖြင့် ရောက်နိုင်ခြင်း၊ keyboard ပိတ်လျှင် အမြင့်ပြန်မှန်ခြင်း။ |
+| Menu/detail ဖွင့်ပြီး ပိတ်ခြင်း | နောက်ခံ page မရွေ့ခြင်း၊ Escape/Close/link navigation ဖြင့် scroll နှင့် keyboard focus ပြန်မှန်ခြင်း။ |
+| Desktop/tablet နှင့် browser zoom | Desktop table နှင့် sidebar ပြန်ပေါ်ခြင်း၊ mobile/desktop ပြောင်းချိန် navigation drawer မကျန်ခြင်း၊ user zoom သုံးနိုင်ခြင်း။ |
+
+Automated checks သည် viewport API မရှိခြင်း၊ keyboard viewport ပြောင်းခြင်း၊ menu bounds၊ scroll/focus fallback၊ semantic table rows နှင့် generated CSS safeguards ကို စစ်သည်။ ယင်းတို့သည် pixel layout သို့မဟုတ် တကယ့် iOS WebKit test အစား မထိုးပါ။ Browser preview host မရသဖြင့် အထက်ပါ manual/device checks ကို ဆက်လုပ်ရန် လိုသည်။
