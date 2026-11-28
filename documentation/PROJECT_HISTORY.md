@@ -1,6 +1,8 @@
 # Project History
 
-ဤဖိုင်တွင် repository တစ်ခုလုံးအတွက် လိုက်နာရမည့် engineering rules နှင့် မူရင်း website ချိတ်ဆက်ရေးလမ်းညွှန်ကို ထိန်းသိမ်းထားသည်။ ဖိုင်အမည်မှာ `PROJECT_HISTORY.md` ဖြစ်သည်။ အကြောင်းအရာတူ history ဖိုင်အသစ် ထပ်မဖန်တီးဘဲ ဤဖိုင်ကိုသာ ဆက်လက်ပြင်ဆင်မည်။
+ဤဖိုင်တွင် repository တစ်ခုလုံးအတွက် လိုက်နာရမည့် engineering rules နှင့် မူရင်း website ချိတ်ဆက်ရေးလမ်းညွှန်ကို ထိန်းသိမ်းထားသည်။ မူရင်းဖိုင်ကို `documentation/PROJECT_HISTORY.md` သို့ ရွှေ့ထားပြီး အကြောင်းအရာတူ history ဖိုင်အသစ် ထပ်မဖန်တီးဘဲ ဤဖိုင်ကိုသာ ဆက်လက်ပြင်ဆင်မည်။ လက်ရှိအခြေအနေနှင့် bilingual workflow အတွက် [documentation index](README.md) ကို ဖတ်ပါ။ အောက်ပါ chronological entries များသည် သက်ဆိုင်ရာအချိန်က မှတ်တမ်းများဖြစ်သည်။
+
+**EN:** This file preserves the original repository rules, history and domain integration plan at `documentation/PROJECT_HISTORY.md`. Keep this single history file; use the [documentation index](README.md) for current state and bilingual workflow. Dated entries describe their historical state and may have been superseded by later decisions.
 
 ## Repository engineering rules
 
@@ -303,7 +305,7 @@ Domain ချိတ်ခြင်းနှင့် form data ချိတ်�
 
 အသုံးပြုသူ၏ တောင်းဆိုချက်အရ `feat/admin-panel` branch ကို ခွဲ၍ လက်ရှိ theme နှင့် ကိုက်ညီသော staff header/sidebar/footer၊ dashboard၊ application review/notes/manual intake/CSV၊ meditation centre management၊ scoped staff permissions နှင့် automatic activity log ကို ထည့်ထားသည်။ Main branch သို့ merge မလုပ်ထားပါ။
 
-Backend ရွေးချယ်မှုမှာ နောက်ဆုံးအသုံးပြုသူအတည်ပြုချက်အရ **Supabase** ဖြစ်သည်။ Neon/Render သို့ code migration မပြုလုပ်ထားပါ။ အသုံးပြုသူတွင် Supabase project မရှိသေးသဖြင့် project ဖန်တီးခြင်းမှ live activation အထိ [Supabase setup လမ်းညွှန်](supabase/README.md) တွင် အဆင့်ဆင့်ရေးထားသည်။
+Backend ရွေးချယ်မှုမှာ နောက်ဆုံးအသုံးပြုသူအတည်ပြုချက်အရ **Supabase** ဖြစ်သည်။ Neon/Render သို့ code migration မပြုလုပ်ထားပါ။ အသုံးပြုသူတွင် Supabase project မရှိသေးသဖြင့် project ဖန်တီးခြင်းမှ live activation အထိ [Supabase setup လမ်းညွှန်](../supabase/README.md) တွင် အဆင့်ဆင့်ရေးထားသည်။
 
 Demo နှင့် live persistence ကို repository interface တစ်ခုတည်းမှ ခွဲထားသည်။ Demo သည် memory-only synthetic data ဖြစ်ပြီး live sign-in သည် configuration နှင့် active staff identity လိုသည်။ RLS/guarded SQL functions က centre scope၊ status transitions၊ optimistic revisions၊ capacity နှင့် audit ကို server ဘက်မှ စစ်သည်။ Roles/statuses ကို shared policy source မှ generate လုပ်ထားသည်။ UI သည် shared preferences၊ application field definitions နှင့် reusable form/table/modal patterns ကို ပြန်သုံးထားသည်။
 
@@ -319,7 +321,7 @@ Application နှင့် staff table များသည် shared `DataTable`
 
 Safari keyboard/address-bar အပြောင်းအလဲအတွက် Visual Viewport ရှိလျှင် အသုံးပြုပြီး မရှိလျှင် `innerWidth`/`innerHeight` သို့ fallback လုပ်သည်။ Modal၊ navigation drawer၊ shared loading state နှင့် preference menu တို့က တူညီသော helpers ကို ပြန်သုံးသည်။ Browser support target ကို `package.json` မှသာ ဆက်စီမံပြီး iOS Safari 14.5+၊ iOS 15 သုံးထားသော iPhone 7 ကို ရည်မှန်းထားသည်။ အဟောင်း iOS releases အားလုံးကို ထောက်ပံ့သည်ဟု မဆိုလိုပါ။
 
-Build artifact guard တွင် admin full-width layout၊ mobile card rules နှင့် keyboard viewport fallback မပျောက်စေရန် စစ်ဆေးမှု ထပ်ထည့်ထားသည်။ UI/API/backend/security/database တာဝန်ခွဲထားမှုနှင့် shared permission/status policy ကို ဆက်ထိန်းထားသည်။ တကယ့် iPhone 7/Safari သို့မဟုတ် visual browser QA ကို ဤ environment တွင် မပြုလုပ်နိုင်သေးပါ။ Manual စမ်းရန် matrix ကို [Supabase/Admin လမ်းညွှန်](supabase/README.md) တွင် ဖော်ပြထားသည်။
+Build artifact guard တွင် admin full-width layout၊ mobile card rules နှင့် keyboard viewport fallback မပျောက်စေရန် စစ်ဆေးမှု ထပ်ထည့်ထားသည်။ UI/API/backend/security/database တာဝန်ခွဲထားမှုနှင့် shared permission/status policy ကို ဆက်ထိန်းထားသည်။ တကယ့် iPhone 7/Safari သို့မဟုတ် visual browser QA ကို ဤ environment တွင် မပြုလုပ်နိုင်သေးပါ။ Manual စမ်းရန် matrix ကို [Supabase/Admin လမ်းညွှန်](../supabase/README.md) တွင် ဖော်ပြထားသည်။
 
 Verification — frontend tests **၈၈ ခု** နှင့် database tests **၁၈ ခု** စုစုပေါင်း **၁၀၆ ခု** အောင်မြင်သည်။ Production build၊ compiled CSS/compatibility guard၊ duplicate CSS owner audit နှင့် documentation link checks အောင်မြင်သည်။ Dev server မှ HTML အပြင် main/admin/shared UI CSS နှင့် font stylesheet ကိုပါ HTTP 200 ဖြင့် ရရှိကြောင်း စစ်ထားသည်။
 
@@ -345,3 +347,17 @@ Browser access host မရသောကြောင့် screenshot/pixel layout
 အသုံးပြုသူပြသသော floating button သည် Vercel က ထည့်သည့် Toolbar ဖြစ်ပြီး repository တွင် toolbar package/component မရှိကြောင်း duplicate audit ဖြင့် စစ်ထားသည်။ Main/Admin နှစ်ခုလုံးတွင် မပေါ်စေရန် `src/styles.css` တစ်နေရာတည်း၌ `vercel-live-feedback` host element ကို ဖျောက်ထားသည်။ Host အမည်ကို Vercel ၏ feedback script နှင့် တိုက်စစ်ထားသည်။ Production build/compatibility checks နှင့် generated CSS rule စစ်ဆေးမှု အောင်မြင်သည်။
 
 Platform setting ကို ပိတ်ရန် Vercel API မှ project ဖတ်ရာတွင် HTTP 403 ရသဖြင့် account/project settings မပြောင်းထားပါ။ Dashboard ရှိ **Settings → General → Vercel Toolbar** တွင် Preview/Production နှစ်ခုလုံး **Off** လုပ်နိုင်သည့် [official လမ်းညွှန်](https://vercel.com/docs/vercel-toolbar/managing-toolbar#enable-or-disable-the-toolbar-project-wide) ကို README တွင် ထည့်ထားသည်။ CSS ပြင်ဆင်ချက်သည် deployment အသစ်တွင် သက်ရောက်မည်။
+
+## Bilingual documentation နှင့် Codex handoff — ၂၀၂၆ နိုဝင်ဘာ ၂၈
+
+**MY:** အသုံးပြုသူ၏ တောင်းဆိုချက်အရ မူရင်း history ကို `documentation/PROJECT_HISTORY.md` သို့ ရွှေ့ပြီး root/history နှစ်စုံ မထားပါ။ [Documentation index](README.md) မှ bilingual implementation log၊ workflow၊ roadmap နှင့် Codex handoff ကို ဆက်ဖတ်နိုင်သည်။ Root README နှင့် Supabase guide links ကိုလည်း ပြန်ညှိထားသည်။
+
+**EN:** Moved the original history to `documentation/PROJECT_HISTORY.md` at the user's request, keeping one history file. The [documentation index](README.md) links the bilingual implementation log, workflow, roadmap and Codex handoff. Updated root README and Supabase guide links.
+
+**MY:** Git fetch မှ `7569931` တွင် Admin PR #1 ကို `main` ထဲ merge ဝင်ထားကြောင်း အတည်ပြုပြီး `docs/bilingual-workflow` branch ကို ယင်း main မှ ခွဲထားသည်။ Supabase/live intake၊ device QA၊ operations နှင့် official domain အဆင့်များကို လုပ်ဆောင်ရန်ကျန်ကြောင်း roadmap တွင် ရေးထားသည်။ Codex ပြန်စရန် explicit file-reading prompt ပါဝင်ပြီး Markdown folder အားလုံး အလိုအလျောက် load ဖြစ်မည်ဟု မဆိုလိုပါ။
+
+**EN:** Git fetch confirmed that Admin PR #1 merged into `main` at `7569931`; `docs/bilingual-workflow` branches from that main. The roadmap marks Supabase/live intake, device QA, operations and official-domain work as pending. The Codex handoff includes an explicit file-reading prompt without assuming that all Markdown files load automatically.
+
+**MY:** ဤ batch သည် documentation-only ဖြစ်သည်။ Relative links/anchors၊ file paths၊ bilingual markers၊ UTF-8၊ Markdown formatting နှင့် diff ကို စစ်ထားပြီး application tests အသစ် run မလုပ်ထားပါ။ Runtime/database/DNS configuration ကို မပြောင်းထားပါ။
+
+**EN:** This batch changes documentation only. Verified relative links/anchors, file paths, bilingual markers, UTF-8, Markdown formatting and the diff; application tests were not rerun. Runtime, database and DNS configuration are unchanged.

@@ -32,9 +32,15 @@ Selected radio styling uses an explicit state class instead of `:has()`. Viewpor
 
 ## Engineering conventions
 
-All changes follow the [repository engineering rules](PROJECT_HISTORY.md): DRY, a single source of truth, reusable UI components, separation of concerns, and a duplicate code audit for every batch.
+All changes follow the [repository engineering rules](documentation/PROJECT_HISTORY.md): DRY, a single source of truth, reusable UI components, separation of concerns, and a duplicate code audit for every batch.
 
 GitHub origin uses the account-specific SSH alias: `git@github.com-wzhtoo:wzhtoo/paauksociety-org.git`.
+
+## Documentation / စာတမ်းများ
+
+**MY:** လုပ်ဆောင်ပြီးသားအဆင့်များ၊ နောက်လုပ်ငန်းများ၊ workflow နှင့် Codex ဖြင့် ဆက်တည်ဆောက်ပုံကို [documentation](documentation/README.md) တွင် မြန်မာ/အင်္ဂလိပ် နှစ်ဘာသာဖြင့် ဖတ်နိုင်သည်။ မူရင်း history ကို [documentation/PROJECT_HISTORY.md](documentation/PROJECT_HISTORY.md) သို့ ရွှေ့ထားသည်။ Codex နှင့် ပြန်စလျှင် [handoff prompt](documentation/CODEX_HANDOFF.md#resumption-prompt) ကို သုံးပါ။
+
+**EN:** Read the bilingual [documentation index](documentation/README.md) for completed work, next steps, workflow and Codex resumption. The original history now lives at [documentation/PROJECT_HISTORY.md](documentation/PROJECT_HISTORY.md). Use the [handoff prompt](documentation/CODEX_HANDOFF.md#resumption-prompt) when starting a new Codex task.
 
 ## Pages and features
 
@@ -90,11 +96,11 @@ The root `vercel.json` supplies the SPA rewrite required for direct links and re
 
 The shared stylesheet hides Vercel's injected toolbar on public and admin pages. To disable the toolbar injection at the platform level too, open this project's **Settings → General → Vercel Toolbar** and set both **Pre-Production Deployments** and **Production Deployments** to **Off**. This dashboard setting is separate from the website's CSS. Official reference: [Vercel Toolbar visibility](https://vercel.com/docs/vercel-toolbar/managing-toolbar#enable-or-disable-the-toolbar-project-wide).
 
-For connecting the original `paauksociety.org` domain, see the detailed Burmese guide in [PROJECT_HISTORY.md](PROJECT_HISTORY.md). It covers ownership and repository checks, backups, subdomain review, DNS and email dependencies, legacy URLs, application/CMS integration, launch checks, and rollback. These are planned operations; documenting them does not change the original website or its services.
+For connecting the original `paauksociety.org` domain, see the detailed Burmese guide in [PROJECT_HISTORY.md](documentation/PROJECT_HISTORY.md). It covers ownership and repository checks, backups, subdomain review, DNS and email dependencies, legacy URLs, application/CMS integration, launch checks, and rollback. These are planned operations; documenting them does not change the original website or its services.
 
 ## Admin workspace
 
-The `feat/admin-panel` branch adds a separate staff workspace at `/admin` and a clearly labelled, memory-only demo at `/admin/demo`. It shares the public site's fixed monastery palette and language control. It includes application triage and notes, manual intake, filtered CSV export, centre capacity/admissions management, scoped staff access, and an automatic audit log. The admin bundle loads separately from the public website.
+The staff workspace at `/admin` has a clearly labelled, memory-only demo at `/admin/demo`. It shares the public site's fixed monastery palette and language control. It includes application triage and notes, manual intake, filtered CSV export, centre capacity/admissions management, scoped staff access, and an automatic audit log. The admin bundle loads separately from the public website.
 
 Live persistence uses Supabase Auth, PostgreSQL RLS and guarded transactional RPCs. No project, credentials, default admin password or production records are included. Follow the [Burmese setup guide](supabase/README.md) to create a project, apply migrations, bootstrap the first staff account, and configure local/Vercel environments. Until then, staff sign-in is unavailable and the demo remains usable. The existing public worksheet and official application portal are not automatically connected to this database.
 

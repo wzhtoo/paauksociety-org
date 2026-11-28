@@ -1,6 +1,6 @@
 # Admin panel — Supabase setup
 
-ဤလမ်းညွှန်သည် `feat/admin-panel` branch ရှိ Admin panel အတွက် ဖြစ်သည်။ **Supabase project မဖန်တီး/မချိတ်ထားသေးသဖြင့် live database၊ staff account နှင့် email delivery ကို ဤအဆင့်တွင် အသက်မသွင်းရသေးပါ။** နမူနာကို `/admin/demo` တွင် စမ်းနိုင်သည်။
+ဤလမ်းညွှန်သည် repository ရှိ Admin panel အတွက် ဖြစ်သည်။ **Supabase project မဖန်တီး/မချိတ်ထားသေးသဖြင့် live database၊ staff account နှင့် email delivery ကို ဤအဆင့်တွင် အသက်မသွင်းရသေးပါ။** နမူနာကို `/admin/demo` တွင် စမ်းနိုင်သည်။ Bilingual workflow နှင့် နောက်လုပ်ငန်းများအတွက် [documentation index](../documentation/README.md) ကို ကြည့်ပါ။
 
 ## ၁။ အသုံးပြုနိုင်သည့်စာမျက်နှာများ
 
@@ -77,7 +77,7 @@ https://YOUR_ACTUAL_PREVIEW_HOST/admin/reset-password
 https://paauksociety-org.vercel.app/admin/reset-password
 ```
 
-2. `YOUR_ACTUAL_PREVIEW_HOST` ကို လက်တွေ့ရရှိထားသော preview hostname ဖြင့် အစားထိုးပါ။ Main production တွင် ဤ branch မပါသေးလျှင် production admin route ကို စမ်း၍မရသေးပါ။ Official custom domain ရှိလာလျှင် ၎င်း၏ reset URL ကိုပါ ထည့်ပါ။
+2. `YOUR_ACTUAL_PREVIEW_HOST` ကို လက်တွေ့ရရှိထားသော preview hostname ဖြင့် အစားထိုးပါ။ စမ်းမည့် deployment တွင် Admin code ပါဝင်ကြောင်းနှင့် Ready ဖြစ်ကြောင်း စစ်ပါ။ Official custom domain ရှိလာလျှင် ၎င်း၏ reset URL ကိုပါ ထည့်ပါ။
 3. Password recovery email များအတွက် Supabase ၏ email provider/SMTP နှင့် template settings ကို မိမိ project အတိုင်း configure လုပ်ပါ။ Test inbox သို့ reset link ရောက်ကြောင်း စမ်းပြီးမှ staff များကို သုံးစေပါ။ Password recovery ကို frontend code ရှိရုံဖြင့် email delivery အောင်မြင်ပြီးသားဟု မယူဆရ။ [Redirect URLs](https://supabase.com/docs/guides/auth/redirect-urls), [Password-based auth](https://supabase.com/docs/guides/auth/passwords)
 4. နောက်ထပ် staff အတွက် Authentication dashboard မှ account အရင်ဖန်တီး/ဖိတ်ခေါ်ပါ။ Admin panel ၏ **Team & access → Add staff access** တွင် ထို account email၊ role နှင့် assigned centres ကို ထည့်ပါ။ ဤ button က authentication account သို့မဟုတ် invitation email အသစ်ကို အလိုအလျောက် မဖန်တီးပါ။
 5. Public sign-ups မလိုအပ်လျှင် project ၏ authentication settings တွင် ပိတ်ပါ။ Staff roles ကို `user_metadata` ထဲ မသတ်မှတ်ရ။ Database profile မှသာ ယူသည်။
@@ -135,7 +135,7 @@ Administrator က ကိုယ့် account ၏ role/access ကို ဤ panel
 
 Browser support version များအတွက် [README browser policy](../README.md#browser-compatibility) နှင့် `package.json` ၏ `browserslist` ကို ကြည့်ပါ။ iPhone 7 တွင် iOS 15/Safari ကို ရည်မှန်းထားသည်။ Dev mode ထက် production build ကို actual device ပေါ်တွင် စမ်းခြင်းက deployed code ၏ polyfills နှင့် CSS transforms ကို ပိုမှန်ကန်စွာ စစ်နိုင်သည်။
 
-Mobile view တွင် application/staff table တစ်ခုတည်းကို cards ပုံစံပြောင်းပြသည်။ Shared UI နှင့် browser fallback owners ကို `PROJECT_HISTORY.md` တွင် မှတ်ထားသည်။ CSS အကျယ်ကို တင်းကျပ်စွာ ချုံ့ခြင်း သို့မဟုတ် browser zoom ပိတ်ခြင်း မသုံးပါ။
+Mobile view တွင် application/staff table တစ်ခုတည်းကို cards ပုံစံပြောင်းပြသည်။ Shared UI နှင့် browser fallback owners ကို [PROJECT_HISTORY.md](../documentation/PROJECT_HISTORY.md) တွင် မှတ်ထားသည်။ CSS အကျယ်ကို တင်းကျပ်စွာ ချုံ့ခြင်း သို့မဟုတ် browser zoom ပိတ်ခြင်း မသုံးပါ။
 
 | အရွယ်/အခြေအနေ | လက်တွေ့စမ်းရန် |
 | --- | --- |
