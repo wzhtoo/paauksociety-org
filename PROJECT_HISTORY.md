@@ -339,3 +339,9 @@ Theme selection၊ FAQ click၊ keyboard menu focus restoration၊ touch နှ�
 - Verification: Frontend tests **၈၇ ခု** နှင့် database tests **၁၈ ခု**၊ စုစုပေါင်း **၁၀၅ ခု** အောင်မြင်သည်။ Theme-only tests များကို ဖယ်ပြီး saved-dark preference မသက်ရောက်ခြင်း၊ ဘယ်ဘက် drawer၊ navigation/scroll/focus regression checks များကို ထည့်ထားသည်။ Production build နှင့် compiled CSS/polyfill checks အောင်မြင်သည်။ Fixed palette၊ browser chrome colour နှင့် black surface/overlay/shadow မဝင်လာစေရန် build guard ထည့်ထားသည်။ Local public/admin routes၊ CSS နှင့် font stylesheet များ HTTP 200 ဖြင့် load ရသည်။
 
 Browser access host မရသောကြောင့် screenshot/pixel layout QA နှင့် တကယ့် iPhone 7/Safari စမ်းသပ်မှု မပြုလုပ်နိုင်သေးပါ။ Browser support target ကို `package.json` ရှိ policy အတိုင်း ဆက်ထိန်းထားသည်။ ပြင်ဆင်ချက်များသည် `feat/admin-panel` branch အတွက်ဖြစ်သည်။
+
+## Vercel Toolbar button — ၂၀၂၆ နိုဝင်ဘာ ၂၈
+
+အသုံးပြုသူပြသသော floating button သည် Vercel က ထည့်သည့် Toolbar ဖြစ်ပြီး repository တွင် toolbar package/component မရှိကြောင်း duplicate audit ဖြင့် စစ်ထားသည်။ Main/Admin နှစ်ခုလုံးတွင် မပေါ်စေရန် `src/styles.css` တစ်နေရာတည်း၌ `vercel-live-feedback` host element ကို ဖျောက်ထားသည်။ Host အမည်ကို Vercel ၏ feedback script နှင့် တိုက်စစ်ထားသည်။ Production build/compatibility checks နှင့် generated CSS rule စစ်ဆေးမှု အောင်မြင်သည်။
+
+Platform setting ကို ပိတ်ရန် Vercel API မှ project ဖတ်ရာတွင် HTTP 403 ရသဖြင့် account/project settings မပြောင်းထားပါ။ Dashboard ရှိ **Settings → General → Vercel Toolbar** တွင် Preview/Production နှစ်ခုလုံး **Off** လုပ်နိုင်သည့် [official လမ်းညွှန်](https://vercel.com/docs/vercel-toolbar/managing-toolbar#enable-or-disable-the-toolbar-project-wide) ကို README တွင် ထည့်ထားသည်။ CSS ပြင်ဆင်ချက်သည် deployment အသစ်တွင် သက်ရောက်မည်။

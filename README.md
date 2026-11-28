@@ -88,6 +88,8 @@ Import `wzhtoo/paauksociety-org` from GitHub, select the **Vite** framework pres
 
 The root `vercel.json` supplies the SPA rewrite required for direct links and refreshes on routes such as `/application`, `/faq`, and `/contact`. After deployment, open and refresh these routes to verify routing. Official reference: [Vite SPAs on Vercel](https://vercel.com/docs/frameworks/frontend/vite#using-vite-to-make-spas).
 
+The shared stylesheet hides Vercel's injected toolbar on public and admin pages. To disable the toolbar injection at the platform level too, open this project's **Settings → General → Vercel Toolbar** and set both **Pre-Production Deployments** and **Production Deployments** to **Off**. This dashboard setting is separate from the website's CSS. Official reference: [Vercel Toolbar visibility](https://vercel.com/docs/vercel-toolbar/managing-toolbar#enable-or-disable-the-toolbar-project-wide).
+
 For connecting the original `paauksociety.org` domain, see the detailed Burmese guide in [PROJECT_HISTORY.md](PROJECT_HISTORY.md). It covers ownership and repository checks, backups, subdomain review, DNS and email dependencies, legacy URLs, application/CMS integration, launch checks, and rollback. These are planned operations; documenting them does not change the original website or its services.
 
 ## Admin workspace

@@ -55,6 +55,10 @@ summary {
 main:focus {
   outline: none;
 }
+/* Hide Vercel's injected preview toolbar on public and admin pages. */
+vercel-live-feedback {
+  display: none !important;
+}
 ::selection {
   background: var(--surface-selected);
   color: var(--color-ink);
