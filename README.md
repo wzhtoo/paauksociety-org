@@ -28,7 +28,7 @@ The browser policy lives in `package.json` under `browserslist`: iOS Safari 14.5
 
 Tailwind CSS 3.4 is used because Tailwind 4 requires Safari 16.4+. Vite uses the same browser policy for JavaScript transforms and bundled runtime polyfills; Autoprefixer and CSS minification also use these targets. The build runs `scripts/check-compat.mjs` to guard against accidentally emitting unsupported CSS layers, modern colour functions, or losing the mobile viewport fallback.
 
-Selected radio styling uses an explicit state class instead of `:has()`. Viewport heights, focus outlines, media-query listeners, and optional region-name formatting have older-browser fallbacks. Actual iPhone 7/Safari device testing has not been performed in this environment. References: [Tailwind compatibility](https://tailwindcss.com/docs/compatibility#browser-support), [Vite browser compatibility](https://vite.dev/guide/build#browser-compatibility).
+Selected radio styling uses an explicit state class instead of `:has()`. Viewport heights, focus outlines, and optional region-name formatting have older-browser fallbacks. Actual iPhone 7/Safari device testing has not been performed in this environment. References: [Tailwind compatibility](https://tailwindcss.com/docs/compatibility#browser-support), [Vite browser compatibility](https://vite.dev/guide/build#browser-compatibility).
 
 ## Engineering conventions
 
@@ -40,11 +40,11 @@ GitHub origin uses the account-specific SSH alias: `git@github.com-wzhtoo:wzhtoo
 
 - Home, Our society, Pariyatti, Application, Visitor guide, Contact, and Dhamma connections.
 - Six languages: English, Myanmar, Simplified Chinese, Thai, Sinhala, and Vietnamese. Navigation, page content, FAQ, contact information, and page titles update together.
-- Appearance icon menu for Light, Dark, and Warm themes, with keyboard navigation. The initial theme follows the device setting, with manual choices remembered when browser storage is available. Theme initialization runs before the first paint.
+- One fixed monastery palette: ivory, sand, muted gold, and clay accents across the public site, application and admin workspace. There is no appearance switch; saved theme choices and device dark mode do not change the palette. Fonts remain unchanged. UI surfaces, overlays, borders and shadows avoid black.
 - Language preferences are remembered on the device when browser storage is available.
 - Searchable FAQ with topic filters and accessible native accordions.
 - Six-step application worksheet based on the supplied reference screenshots: identity, stay and practice, contact, emergency contact, photo and conditional ordination details, and a review. Required fields, date order, phone/email formats, and photo size/type are validated before progressing. Review output supports printing and the browser's Save as PDF option.
-- Responsive navigation, keyboard focus states, skip link, reduced-motion support, and a custom not-found page.
+- Responsive navigation with left-side mobile hamburger/drawers on both public and admin pages, keyboard focus states, skip link, reduced-motion support, and a custom not-found page.
 - Links to the centre’s official application portal, email, telephone, Google Maps, and associated organisations.
 - Self-hosted fonts and photographs; the page does not depend on third-party image or font servers.
 
@@ -54,16 +54,17 @@ GitHub origin uses the account-specific SSH alias: `git@github.com-wzhtoo:wzhtoo
 - `src/pages/`: bilingual page content and layouts.
 - `src/i18n.tsx`: supported languages, language state, and translation helpers.
 - `src/locales/catalogue.ts`: Chinese, Thai, Sinhala, and Vietnamese translations, with Myanmar labels for shared controls. English and Myanmar content remain beside each other in the page and content files.
-- `src/theme.tsx`: Light/Dark/Warm theme state, device appearance preference, and saved theme.
-- `src/Preferences.tsx`: accessible language selector and theme icon button.
-- `src/ui/PreferenceMenu.tsx`: shared theme/language menu with keyboard navigation, focus handling, and viewport bounds. Menus render outside the sticky header so they cannot be clipped by it.
+- `src/palette.css`: the single colour source for public, application, admin and shared dialog UI. Vite derives the browser chrome colour from the ivory token.
+- `src/Preferences.tsx`: accessible language selector.
+- `src/ui/PreferenceMenu.tsx`: language menu with keyboard navigation, focus handling, and viewport bounds. Menus render outside the sticky header so they cannot be clipped by it.
+- `src/ui/Modal.tsx` and `src/ui/modal.css`: shared left navigation drawers and admin dialogs, including focus management and scroll locking.
 - `src/preferences.css`: language typography and mobile header controls.
 - `src/components.tsx`: shared navigation, footer, and content components.
 - `tailwind.config.ts` and `postcss.config.mjs`: Tailwind 3 utilities and vendor prefixes, using the colour/font variables defined in CSS.
-- `src/styles.css`: colour palette, typography, and responsive styles.
-- `src/lib/browser.ts`: shared media-query and optional Intl fallbacks.
+- `src/styles.css`: shared typography and responsive styles using the palette tokens.
+- `src/lib/browser.ts`: shared viewport, focus, scroll-lock and optional Intl fallbacks.
 - `src/application/`: form components, validation schema, country options, and six-language form messages.
-- `src/application.css`: application layout, Warm palette, appearance menu, mobile control alignment, and A4 print styles.
+- `src/application.css`: application layout, form states, mobile alignment and A4 print styles.
 
 This is a frontend implementation. The application worksheet holds entered details and photos in memory for the current page; they are not uploaded, saved to browser storage, or sent to the centre. Leaving or refreshing clears the form. Applicants can review and print/save a PDF, then complete official submission at **https://apply.paauksociety.org/**. No submission API is configured, and the worksheet does not claim to submit or approve an application. The displayed centre guidelines are a preparation summary; the official portal contains the full conditions. Contact links use the visitor’s phone or email application. Confirm current arrangements with the centre before travel. Non-English content is translated for this implementation; it is not an official translation supplied by the society. Translations are bundled locally and do not use an external translation service. Thai, Sinhala, and Myanmar fonts are self-hosted; Chinese uses available system fonts.
 
@@ -91,7 +92,7 @@ For connecting the original `paauksociety.org` domain, see the detailed Burmese 
 
 ## Admin workspace
 
-The `feat/admin-panel` branch adds a separate staff workspace at `/admin` and a clearly labelled, memory-only demo at `/admin/demo`. It shares the public site's Light/Dark/Warm preferences and language controls. It includes application triage and notes, manual intake, filtered CSV export, centre capacity/admissions management, scoped staff access, and an automatic audit log. The admin bundle loads separately from the public website.
+The `feat/admin-panel` branch adds a separate staff workspace at `/admin` and a clearly labelled, memory-only demo at `/admin/demo`. It shares the public site's fixed monastery palette and language control. It includes application triage and notes, manual intake, filtered CSV export, centre capacity/admissions management, scoped staff access, and an automatic audit log. The admin bundle loads separately from the public website.
 
 Live persistence uses Supabase Auth, PostgreSQL RLS and guarded transactional RPCs. No project, credentials, default admin password or production records are included. Follow the [Burmese setup guide](supabase/README.md) to create a project, apply migrations, bootstrap the first staff account, and configure local/Vercel environments. Until then, staff sign-in is unavailable and the demo remains usable. The existing public worksheet and official application portal are not automatically connected to this database.
 

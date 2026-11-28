@@ -41,7 +41,9 @@ describe('admin workspace', () => {
     const user = userEvent.setup()
     renderPage('/admin/demo')
     await screen.findByRole('heading', { name: 'Welcome back.' })
-    await user.click(screen.getByRole('button', { name: 'Open navigation' }))
+    const toggle = screen.getByRole('button', { name: 'Open navigation' })
+    expect(document.querySelector('.admin-header-breadcrumb')?.firstElementChild).toBe(toggle)
+    await user.click(toggle)
     const menu = screen.getByRole('dialog', { name: 'Administration' })
     expect(menu.parentElement?.classList.contains('is-start')).toBe(true)
     expect(document.body.style.position).toBe('fixed')
@@ -181,13 +183,11 @@ describe('admin workspace', () => {
     expect(document.activeElement).toBe(trigger)
   })
 
-  it('uses the existing theme and six-language controls in the admin shell', async () => {
+  it('keeps six-language controls without an appearance selector in the admin shell', async () => {
     const user = userEvent.setup()
     renderPage('/admin/demo')
     await screen.findByRole('heading', { name: 'Welcome back.' })
-    await user.click(screen.getByRole('button', { name: 'Appearance' }))
-    await user.click(screen.getByRole('menuitemradio', { name: 'Warm' }))
-    expect(document.documentElement.getAttribute('data-theme')).toBe('warm')
+    expect(screen.queryByRole('button', { name: 'Appearance' })).toBeNull()
     await chooseLanguage(user, 'my')
     expect(screen.getByRole('heading', { name: 'မင်္ဂလာပါ။' })).toBeTruthy()
     expect(

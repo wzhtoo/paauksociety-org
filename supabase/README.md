@@ -126,7 +126,7 @@ Administrator က ကိုယ့် account ၏ role/access ကို ဤ panel
 - Shared repository contract နှင့် types — `src/admin/domain.ts`။
 - Role permissions/status transitions — `src/admin/policy.json`။ Generated SQL ကို လက်ဖြင့် မပြင်ရ။ `npm.cmd run admin:policy` ဖြင့် generate လုပ်ပြီး build က source နှင့် တူညီကြောင်း စစ်သည်။
 - UI နှင့် persistence ခွဲထားသော repository adapters — `src/admin/demo.ts` နှင့် `src/admin/supabase.ts`။
-- Shared form/table/pagination/status/loading/error handling — `src/admin/components.tsx`၊ `src/admin/context.tsx` နှင့် reusable focus-managed `src/ui/Modal.tsx`။ Appearance/language သည် ရှိပြီးသား controls/providers ကို ပြန်သုံးသည်။
+- Shared form/table/pagination/status/loading/error handling — `src/admin/components.tsx`၊ `src/admin/context.tsx` နှင့် reusable focus-managed `src/ui/Modal.tsx`။ Language သည် ရှိပြီးသား control/provider ကို ပြန်သုံးသည်။ Public/Admin တို့သည် `src/palette.css` ရှိ palette တစ်မျိုးတည်းကို အသုံးပြုပြီး theme ရွေးချယ်ရန် မရှိပါ။
 - `npm.cmd test` သည် existing/frontend tests နှင့် actual SQL migrations ကို PostgreSQL WASM တွင် စမ်းသည့် database tests ကို run သည်။ Local SQL tests က Supabase JWT boundary ကို simulate လုပ်သဖြင့် hosted integration test အစား မထိုးပါ။
 - `npm.cmd run build` သည် policy consistency၊ TypeScript၊ production assets နှင့် older-browser CSS/polyfill checks ကို စစ်သည်။
 - Migration များ production တွင် apply လုပ်ပြီးနောက် အဟောင်း migrations ကို ပြန်ရေးပြီး rerun မလုပ်ရ။ Policy ပြောင်းလျှင် source/baseline ကို update လုပ်ပြီး ရှိပြီးသား database အတွက် သီးခြား **incremental migration** တစ်ခု ထည့်ရမည်။ Applicant records ကို reset မလုပ်ရ။
@@ -141,7 +141,7 @@ Mobile view တွင် application/staff table တစ်ခုတည်းက�
 | --- | --- |
 | 320px၊ 375 × 667၊ 414px portrait | ဘေးသို့ page တစ်ခုလုံး မချဲ့ထွက်ခြင်း၊ dashboard/card စာသားမပျောက်ခြင်း၊ header controls အရွယ်နှင့် လုပ်ဆောင်ချက်များ။ |
 | iPhone 7 landscape | Menu နှင့် detail drawer အတွင်း scroll လုပ်၍ footer/actions ထိ ရောက်ခြင်း။ |
-| Myanmar နှင့် အခြားဘာသာစကားများ | Labels၊ အမည်/အီးမေးလ်အရှည်၊ status နှင့် header alignment ကို light/dark/warm တိုင်းတွင် စစ်ရန်။ |
+| Myanmar နှင့် အခြားဘာသာစကားများ | Labels၊ အမည်/အီးမေးလ်အရှည်၊ status နှင့် header alignment ကို shared ivory/sand/gold/clay palette ပေါ်တွင် စစ်ရန်။ |
 | Form field ကို focus လုပ်၍ keyboard ပေါ်လာချိန် | Input စာလုံး 16px နှင့် အထက်ရှိခြင်း၊ modal အတွင်း Save/Cancel ကို scroll ဖြင့် ရောက်နိုင်ခြင်း၊ keyboard ပိတ်လျှင် အမြင့်ပြန်မှန်ခြင်း။ |
 | Menu/detail ဖွင့်ပြီး ပိတ်ခြင်း | နောက်ခံ page မရွေ့ခြင်း၊ Escape/Close/link navigation ဖြင့် scroll နှင့် keyboard focus ပြန်မှန်ခြင်း။ |
 | Desktop/tablet နှင့် browser zoom | Desktop table နှင့် sidebar ပြန်ပေါ်ခြင်း၊ mobile/desktop ပြောင်းချိန် navigation drawer မကျန်ခြင်း၊ user zoom သုံးနိုင်ခြင်း။ |

@@ -3,8 +3,7 @@ import type { ReactNode } from 'react'
 import { Link, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router'
 import type { Session } from '@supabase/supabase-js'
 import { Eye, EyeOff, LockKeyhole, ShieldCheck } from 'lucide-react'
-import { LanguagePicker, ThemeToggle } from '../Preferences'
-import { useViewportMetrics } from '../ui/useViewportMetrics'
+import { LanguagePicker } from '../Preferences'
 import { LoadingState } from '../ui/LoadingState'
 import { AdminLayout } from './AdminLayout'
 import { AdminProvider } from './context'
@@ -50,7 +49,6 @@ function AuthFrame({ children }: { children: ReactNode }) {
         <header>
           <Link to="/">{a('Return to website')}</Link>
           <div>
-            <ThemeToggle />
             <LanguagePicker />
           </div>
         </header>
@@ -408,7 +406,6 @@ function Live() {
   )
 }
 export default function AdminApp() {
-  useViewportMetrics()
   return (
     <Routes>
       <Route path="demo/*" element={<Demo />} />

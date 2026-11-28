@@ -13,7 +13,7 @@ import {
   RefreshCw,
   Globe2,
 } from 'lucide-react'
-import { LanguagePicker, ThemeToggle } from '../Preferences'
+import { LanguagePicker } from '../Preferences'
 import { Modal } from '../ui/Modal'
 import { useLanguage } from '../i18n'
 import { focusWithoutScroll } from '../lib/browser'
@@ -165,7 +165,6 @@ export function AdminLayout({ base, onSignOut }: { base: string; onSignOut: () =
                 placeholder={a('Search applications…')}
               />
             </form>
-            <ThemeToggle />
             <LanguagePicker />
             <span className="admin-header-avatar">
               <Avatar name={profile.full_name} small />

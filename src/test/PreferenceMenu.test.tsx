@@ -14,7 +14,7 @@ describe('mobile preference menus', () => {
     }
   })
 
-  it('opens a themed full-width mobile menu, selects a language, and restores focus', async () => {
+  it('opens a full-width mobile menu, selects a language, and restores focus', async () => {
     vi.stubGlobal('innerWidth', 320)
     vi.stubGlobal('innerHeight', 480)
     const user = userEvent.setup()
@@ -50,10 +50,9 @@ describe('mobile preference menus', () => {
     expect(screen.queryByRole('menu')).toBeNull()
   })
 
-  it('keeps one preference menu open and closes it on outside click or resize', async () => {
+  it('closes the language menu on outside click or resize', async () => {
     const user = userEvent.setup()
     renderPage()
-    await user.click(screen.getByRole('button', { name: 'Appearance' }))
     await user.click(screen.getByRole('button', { name: 'Language' }))
     expect(screen.getAllByRole('menu')).toHaveLength(1)
     expect(screen.getByRole('menu', { name: 'Language' })).toBeTruthy()

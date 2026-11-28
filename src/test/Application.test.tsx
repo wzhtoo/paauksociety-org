@@ -64,7 +64,7 @@ describe('application validation', () => {
 })
 
 describe('guided application', () => {
-  it('keeps entries when language and theme change', async () => {
+  it('keeps entries when language changes', async () => {
     const user = userEvent.setup()
     renderApplication()
     await user.type(screen.getByLabelText(/^Full name/), 'Example Applicant')
@@ -72,11 +72,6 @@ describe('guided application', () => {
     expect((screen.getByLabelText(/^အမည်အပြည့်အစုံ/) as HTMLInputElement).value).toBe(
       'Example Applicant',
     )
-    await user.click(screen.getByRole('button', { name: 'အပြင်အဆင်' }))
-    await user.click(screen.getByRole('menuitemradio', { name: 'နွေးထွေး' }))
-    expect(document.documentElement.dataset.theme).toBe('warm')
-    expect(document.documentElement.style.colorScheme).toBe('light')
-    expect(localStorage.getItem('paauk-theme')).toBe('warm')
     expect(localStorage.getItem('fullName')).toBeNull()
   })
 

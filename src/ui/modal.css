@@ -1,0 +1,103 @@
+.ui-modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 6px;
+  color: var(--color-muted);
+  background: transparent;
+}
+.ui-modal {
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+  width: 100%;
+  max-width: 620px;
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow-dialog);
+  outline: none;
+  max-height: calc(var(--workspace-viewport-height, 100vh) - 48px);
+}
+.ui-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--overlay-dialog);
+  top: var(--workspace-viewport-top, 0px);
+  bottom: auto;
+  height: var(--workspace-viewport-height, 100vh);
+}
+.ui-modal-backdrop.is-drawer {
+  justify-content: flex-end;
+  padding: 0;
+}
+.ui-modal-backdrop.is-start {
+  justify-content: flex-start;
+}
+.is-drawer .ui-modal {
+  max-width: 640px;
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100vh;
+  max-height: 100dvh;
+  border-radius: 0;
+  height: var(--workspace-viewport-height, 100vh);
+  max-height: var(--workspace-viewport-height, 100vh);
+}
+.is-drawer.is-start .ui-modal {
+  max-width: 320px;
+}
+.ui-modal-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 17px 24px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.ui-modal .ui-modal-heading h2 {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+@media (max-width: 767px) {
+  .ui-modal-backdrop {
+    padding: 12px;
+  }
+  .ui-modal {
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    max-height: calc(var(--workspace-viewport-height, 100vh) - 24px);
+  }
+  .ui-modal-heading {
+    padding: 15px 18px;
+  }
+}
+.ui-modal-close:hover {
+  background: var(--surface-hover);
+  color: var(--color-accent);
+}
+@media print {
+  .ui-modal-backdrop {
+    display: none !important;
+  }
+}

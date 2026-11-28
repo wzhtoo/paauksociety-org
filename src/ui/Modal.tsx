@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
 import { focusWithoutScroll, lockPageScroll } from '../lib/browser'
+import './modal.css'
 
 export function Modal({
   title,
@@ -89,7 +90,7 @@ export function Modal({
           <h2 id={titleId}>{title}</h2>
           <button
             type="button"
-            className="admin-icon-button"
+            className="ui-modal-close"
             aria-label={closeLabel}
             onClick={onClose}
           >

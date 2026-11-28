@@ -15,7 +15,8 @@ import {
 } from 'lucide-react'
 import { contact, navigation } from './content'
 import { useLanguage } from './i18n'
-import { LanguagePicker, ThemeToggle } from './Preferences'
+import { LanguagePicker } from './Preferences'
+import { Modal } from './ui/Modal'
 
 export function Header() {
   const { localize, t } = useLanguage()
@@ -28,14 +29,12 @@ export function Header() {
   }, [location.pathname])
   useEffect(() => {
     if (!open) return
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+    const onResize = () => {
+      if (menuButton.current && getComputedStyle(menuButton.current).display === 'none')
         setOpen(false)
-        menuButton.current?.focus()
-      }
     }
-    document.addEventListener('keydown', onKeyDown)
-    return () => document.removeEventListener('keydown', onKeyDown)
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
   }, [open])
 
   return (
@@ -58,6 +57,16 @@ export function Header() {
       </div>
       <header className="site-header">
         <div className="container flex min-h-24 items-center justify-between gap-5">
+          <button
+            ref={menuButton}
+            className="mobile-toggle"
+            aria-label={open ? t('Close menu', 'မီနူးပိတ်ရန်') : t('Open menu', 'မီနူးဖွင့်ရန်')}
+            aria-controls="mobile-navigation"
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <X /> : <Menu />}
+          </button>
           <Link
             to="/"
             className="brand"
@@ -79,50 +88,47 @@ export function Header() {
             ))}
           </nav>
           <div className="header-controls">
-            <ThemeToggle />
             <LanguagePicker />
             <Link to="/application" className="button button-primary header-apply">
               {t('Apply to meditate', 'လျှောက်ထားရန်')}
             </Link>
-            <button
-              ref={menuButton}
-              className="mobile-toggle"
-              aria-label={open ? t('Close menu', 'မီနူးပိတ်ရန်') : t('Open menu', 'မီနူးဖွင့်ရန်')}
-              aria-controls="mobile-navigation"
-              aria-expanded={open}
-              onClick={() => setOpen(!open)}
-            >
-              {open ? <X /> : <Menu />}
-            </button>
           </div>
         </div>
         {open && (
-          <nav
-            id="mobile-navigation"
-            className="mobile-nav"
-            aria-label={t('Mobile navigation', 'ဖုန်းအတွက် လမ်းညွှန်')}
+          <Modal
+            title={t('Pa-Auk Society', 'ဖားအောက်အသင်း')}
+            closeLabel={t('Close menu', 'မီနူးပိတ်ရန်')}
+            onClose={() => setOpen(false)}
+            drawer
+            placement="start"
           >
-            {navigation.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === '/'}
+            <nav
+              id="mobile-navigation"
+              className="mobile-nav"
+              aria-label={t('Mobile navigation', 'ဖုန်းအတွက် လမ်းညွှန်')}
+            >
+              {navigation.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.to === '/'}
+                  onClick={() => setOpen(false)}
+                >
+                  {localize(item.label)}
+                </NavLink>
+              ))}
+              <Link to="/links" onClick={() => setOpen(false)}>
+                {t('Dhamma connections', 'ဓမ္မဆိုင်ရာ လင့်ခ်များ')}
+              </Link>
+              <Link
+                to="/application"
+                className="button button-primary"
                 onClick={() => setOpen(false)}
               >
-                {localize(item.label)}
-              </NavLink>
-            ))}
-            <Link to="/links" onClick={() => setOpen(false)}>
-              {t('Dhamma connections', 'ဓမ္မဆိုင်ရာ လင့်ခ်များ')}
-            </Link>
-            <Link
-              to="/application"
-              className="button button-primary"
-              onClick={() => setOpen(false)}
-            >
-              {t('Apply to meditate', 'လျှောက်ထားရန်')}
-            </Link>
-          </nav>
+                {t('Apply to meditate', 'လျှောက်ထားရန်')}
+              </Link>
+            </nav>
+          </Modal>
         )}
       </header>
     </>
@@ -247,7 +253,7 @@ export function VisitBanner() {
             )}
           </p>
         </div>
-        <Link to="/application" className="button button-cream">
+        <Link to="/application" className="button button-primary">
           {t('Plan your visit', 'လာရောက်ရန် ပြင်ဆင်မည်')}
         </Link>
       </div>

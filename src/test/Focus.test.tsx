@@ -4,12 +4,12 @@ import { describe, expect, it } from 'vitest'
 import { renderPage } from './support'
 
 describe('shared focus appearance', () => {
-  it('does not retain a keyboard ring after a mouse theme selection', async () => {
+  it('does not retain a keyboard ring after a mouse language selection', async () => {
     const user = userEvent.setup()
     renderPage()
-    const trigger = screen.getByRole('button', { name: 'Appearance' })
+    const trigger = screen.getByRole('button', { name: 'Language' })
     await user.click(trigger)
-    await user.click(screen.getByRole('menuitemradio', { name: 'Dark' }))
+    await user.click(screen.getByRole('menuitemradio', { name: 'English' }))
     expect(document.activeElement).toBe(trigger)
     expect(trigger.hasAttribute('data-focus-visible-added')).toBe(false)
     expect(document.documentElement.hasAttribute('data-js-focus-visible')).toBe(true)
@@ -18,7 +18,7 @@ describe('shared focus appearance', () => {
   it('keeps the indicator for keyboard menus and returns focus to the trigger', async () => {
     const user = userEvent.setup()
     renderPage()
-    const trigger = screen.getByRole('button', { name: 'Appearance' })
+    const trigger = screen.getByRole('button', { name: 'Language' })
     await user.click(trigger)
     await user.keyboard('{ArrowDown}')
     expect(document.activeElement?.hasAttribute('data-focus-visible-added')).toBe(true)
@@ -41,7 +41,7 @@ describe('shared focus appearance', () => {
 
   it('distinguishes touch focus from keyboard focus on the same control', () => {
     renderPage()
-    const trigger = screen.getByRole('button', { name: 'Appearance' })
+    const trigger = screen.getByRole('button', { name: 'Language' })
     fireEvent.touchStart(trigger)
     trigger.focus()
     expect(trigger.hasAttribute('data-focus-visible-added')).toBe(false)

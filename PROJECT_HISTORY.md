@@ -15,21 +15,21 @@ These rules apply to every change in this repository, including future batches.
 ### Single Source of Truth
 
 - Define each permission, API contract, and product configuration in one authoritative module. Consumers must import it rather than maintain their own copies.
-- Existing owners: `src/content.ts` for society/contact/navigation content; `src/i18n.tsx` for supported languages; `src/locales/catalogue.ts` for shared translations; `src/theme.tsx` for theme behavior; and `src/application/schema.ts` for application fields and validation.
+- Existing owners: `src/content.ts` for society/contact/navigation content; `src/i18n.tsx` for supported languages; `src/locales/catalogue.ts` for shared translations; `src/palette.css` for the fixed monastery palette; and `src/application/schema.ts` for application fields and validation.
 - Application translations belong in `src/application/messages.ts` and are accessed through `src/application/copy.ts`.
 - Admin repository contracts/types belong in `src/admin/domain.ts`; role permissions and status transitions in `src/admin/policy.json`. `scripts/admin-policy.mjs` generates the corresponding initial SQL policy; builds reject drift. Database RLS and guarded RPCs enforce permissions independently of UI visibility. Admin feature copy belongs in `src/admin/copy.ts`; shared preferences remain owned by their existing providers.
 - Responsive tables are owned by `src/ui/DataTable.tsx` and `src/ui/data-table.css`; applications and staff reuse the same rows at every viewport size. Shared loading UI lives in `src/ui/LoadingState.tsx`. Viewport bounds/subscriptions, legacy focus and page scroll locking live in `src/lib/browser.ts`; `src/ui/useViewportMetrics.ts` publishes the shared dialog-height variables. Admin shell layout and sidebar width are owned by `src/admin/admin.css`; header preference styling remains in `src/preferences.css`.
 - Shared focus appearance belongs in `src/styles.css`. The `focus-visible` polyfill is loaded once by `src/main.tsx` for older Safari support; its data attributes distinguish pointer focus from keyboard/text-entry focus. Do not duplicate input-modality tracking or blur controls on click in individual components.
 - Browser support targets are owned by `package.json` (`browserslist`). Vite's JavaScript/CSS builds and Autoprefixer must use that policy. Keep Tailwind on the 3.4 line while iOS 14.5/15 support is required; Tailwind 4's Safari 16.4 floor is incompatible with that policy. Shared native-API fallbacks live in `src/lib/browser.ts`.
-- When changing theme initialization, keep the pre-paint initialization in `index.html` consistent with the theme owner. Consolidate duplicated rules when changing that implementation.
+- Use the single fixed palette for public, application and admin UI. Do not restore Light/Dark/Warm controls or device-theme overrides. Vite derives the browser chrome colour from `src/palette.css`; the production compatibility check rejects selectable theme rules and visible black surfaces, borders, overlays or shadows. Keep the existing font families.
 - When a backend is introduced, establish shared request/response schemas and a canonical server permission policy before implementing consumers. Do not invent a second contract in UI components.
 
 ### Reusable UI components
 
 - Reuse the shared header, footer, navigation, sidebar patterns, forms, tables, and loading states wherever applicable.
-- Shared site components live in `src/components.tsx`; appearance/language controls live in `src/Preferences.tsx`. Both preference controls reuse `src/ui/PreferenceMenu.tsx` for positioning, keyboard input, focus, and dismissal. Header preference styling belongs only in `src/preferences.css`. Application-specific components belong in `src/application/`.
+- Shared site components live in `src/components.tsx`; the language control lives in `src/Preferences.tsx` and uses `src/ui/PreferenceMenu.tsx` for positioning, keyboard input, focus, and dismissal. Header control styling belongs only in `src/preferences.css`. Public/admin mobile navigation uses the shared left drawer in `src/ui/Modal.tsx` and `src/ui/modal.css`. Application-specific components belong in `src/application/`.
 - Promote components to a shared location when multiple features need them. Keep feature-specific behavior with its feature.
-- Preserve responsive layout, keyboard support, focus management, theme support, and all supported languages when modifying shared UI.
+- Preserve responsive layout, keyboard support, focus management, the fixed palette, and all supported languages when modifying shared UI.
 
 ### Separation of concerns
 
@@ -151,7 +151,7 @@ npm.cmd test
 npm.cmd run build
 ```
 
-4. Desktop/mobile၊ မြန်မာစာ၊ language selector၊ Light/Dark/Warm၊ menu၊ keyboard နှင့် form validation/print ကို စမ်းမည်။ Browser support policy ကို `package.json` ၏ `browserslist` မှသာ ယူမည်။ iPhone 7 အတွက် device ၏ iOS version ကို စစ်ပြီး တကယ့်ဖုန်းတွင်ပါ စမ်းမည်။ လက်ရှိ environment တွင် iPhone 7 device test မပြုလုပ်ရသေးပါ။
+4. Desktop/mobile၊ မြန်မာစာ၊ language selector၊ shared monastery palette၊ left menu၊ keyboard နှင့် form validation/print ကို စမ်းမည်။ Browser support policy ကို `package.json` ၏ `browserslist` မှသာ ယူမည်။ iPhone 7 အတွက် device ၏ iOS version ကို စစ်ပြီး တကယ့်ဖုန်းတွင်ပါ စမ်းမည်။ လက်ရှိ environment တွင် iPhone 7 device test မပြုလုပ်ရသေးပါ။
 5. Form ထဲသို့ test data သာ ထည့်မည်။ ဤ worksheet သည် memory ထဲသာ သိမ်းပြီး reload/leave လုပ်လျှင် ပျောက်ကြောင်း၊ official portal သို့ သွားရောက်လျှောက်ထားရန် လိုကြောင်းကို ရှင်းလင်းစွာ ပြထားရမည်။
 6. နောင် code ပြင်ဆင်မှုများကို branch/PR နှင့် Preview deployment တွင် အရင်စစ်ပြီးမှ `main` ထဲ merge မည်။ Production branch သို့ push/merge လုပ်ခြင်းက live deployment ကို trigger လုပ်နိုင်သည်။ [Vercel Git workflow](https://vercel.com/docs/git)
 
@@ -272,7 +272,7 @@ Domain ချိတ်ခြင်းနှင့် form data ချိတ်�
 
 - [ ] တာဝန်ခံက content၊ photos၊ ဘာသာပြန်နှင့် official branding ကို လက်ခံထားသည်။
 - [ ] Root/`www` HTTPS၊ ရွေးထားသော primary domain နှင့် redirect အလုပ်လုပ်သည်။
-- [ ] Desktop/mobile၊ တကယ့် iPhone 7၊ language/theme/menu နှင့် form review/print စမ်းထားသည်။
+- [ ] Desktop/mobile၊ တကယ့် iPhone 7၊ language/palette/left menu နှင့် form review/print စမ်းထားသည်။
 - [ ] Direct page links/refresh၊ အဟောင်း URLs၊ language URLs နှင့် media/download links မပျက်ပါ။
 - [ ] Production တွင် staging `noindex` မကျန်၊ canonical/sitemap/robots ကို စစ်ထားသည်။
 - [ ] Official apply portal၊ test login/submission နှင့် notification ကို portal တာဝန်ခံ စမ်းထားသည်။
@@ -328,3 +328,14 @@ Verification — frontend tests **၈၈ ခု** နှင့် database tests
 အသုံးပြုသူပြသသော theme button နှင့် FAQ row တို့ကို click/tap လုပ်ပြီးနောက် အပြင်ဘောင်ကျန်နေခြင်းမှာ shared `:focus` rule ကြောင့် ဖြစ်သည်။ Mouse/touch focus အတွက် outline ကို ဖျောက်ပြီး keyboard navigation နှင့် text-entry focus ကို ဆက်ပြထားသည်။ iOS Safari 14.5 အတွက် native `:focus-visible` selector တစ်ခုတည်းကို မမှီခိုဘဲ [WICG focus-visible polyfill](https://github.com/WICG/focus-visible) နှင့် React class updates ကြောင့် မပျောက်လွယ်သော data attributes ကို သုံးထားသည်။ Control ကို click တိုင်း `blur()` လုပ်ခြင်း မသုံးပါ။
 
 Theme selection၊ FAQ click၊ keyboard menu focus restoration၊ touch နှင့် text field focus regression checks ထည့်ထားသည်။ Frontend tests **၉၃ ခု** နှင့် database tests **၁၈ ခု** စုစုပေါင်း **၁၁၁ ခု**၊ production build နှင့် compiled focus/compatibility guards အောင်မြင်သည်။ Dev entry၊ focus runtime၊ CSS နှင့် font stylesheet များ HTTP 200 ဖြင့် load ရကြောင်း စစ်ထားသည်။ တကယ့် iPhone/Safari visual QA ပြုလုပ်ပြီးသားဟု မဆိုလိုပါ။
+
+## Fixed monastery palette နှင့် left mobile navigation — ၂၀၂၆ နိုဝင်ဘာ ၂၈
+
+အသုံးပြုသူ၏ နောက်ဆုံးဆုံးဖြတ်ချက်အရ ယခင် Light/Dark/Warm ရွေးချယ်မှုကို ဖယ်ရှား၍ Main၊ Application နှင့် Admin အားလုံးကို ဆင်စွယ်ရောင်၊ သဲရောင်၊ ရွှေညိုရောင်နှင့် မြေညိုရောင် accents ပါသော palette တစ်မျိုးတည်းသို့ ပြောင်းထားသည်။ Font families နှင့် ဘာသာစကား ၆ မျိုးကို ဆက်ထိန်းထားသည်။ ယခင် theme state/provider၊ pre-paint theme script၊ saved-theme/device-theme logic၊ theme CSS နှင့် မသုံးတော့သည့် translation keys တို့ကို ဖယ်ရှားထားသည်။ ဤဆုံးဖြတ်ချက်သည် အထက်ပါ chronological history ထဲရှိ theme ရွေးချယ်မှုများကို အစားထိုးသည်။
+
+- Colour tokens အားလုံး၏ owner သည် `src/palette.css` ဖြစ်သည်။ Header/footer၊ hero/page intro၊ form၊ sidebar၊ table/cards၊ status badges၊ admin login နှင့် dialog တို့က ယင်း tokens များကို ပြန်သုံးသည်။ UI background၊ border၊ overlay နှင့် shadow တို့တွင် အနက်/အနက်နီးပါးအရောင်ကို မသုံးပါ။ မူရင်းဓာတ်ပုံများကို ဆက်အသုံးပြုသည်။ Browser chrome colour ကို Vite က palette မှ ယူသည်။
+- Main/Admin mobile hamburger နှစ်ခုလုံးသည် header ၏ ဘယ်ဘက်တွင်ရှိပြီး `src/ui/Modal.tsx`/`src/ui/modal.css` ရှိ left drawer တစ်ခုတည်းကို ပြန်သုံးသည်။ Escape၊ focus trapping/restoration၊ scroll locking နှင့် older-browser viewport fallback များကို ဆက်သုံးသည်။ Language selector သည် ညာဘက်တွင်ရှိပြီး touch targets များ 44px အနည်းဆုံး ရှိသည်။
+- Duplicate audit တွင် shared modal CSS ကို admin stylesheet ထဲမှ ထုတ်၍ public/admin သို့ ပြန်သုံးထားပြီး theme-only helper/rules နှင့် ထပ်နေသော header dimensions များကို ဖယ်ထားသည်။ Permissions၊ API contracts နှင့် database logic များကို UI palette မှ သီးခြားစီ ထိန်းထားသည်။
+- Verification: Frontend tests **၈၇ ခု** နှင့် database tests **၁၈ ခု**၊ စုစုပေါင်း **၁၀၅ ခု** အောင်မြင်သည်။ Theme-only tests များကို ဖယ်ပြီး saved-dark preference မသက်ရောက်ခြင်း၊ ဘယ်ဘက် drawer၊ navigation/scroll/focus regression checks များကို ထည့်ထားသည်။ Production build နှင့် compiled CSS/polyfill checks အောင်မြင်သည်။ Fixed palette၊ browser chrome colour နှင့် black surface/overlay/shadow မဝင်လာစေရန် build guard ထည့်ထားသည်။ Local public/admin routes၊ CSS နှင့် font stylesheet များ HTTP 200 ဖြင့် load ရသည်။
+
+Browser access host မရသောကြောင့် screenshot/pixel layout QA နှင့် တကယ့် iPhone 7/Safari စမ်းသပ်မှု မပြုလုပ်နိုင်သေးပါ။ Browser support target ကို `package.json` ရှိ policy အတိုင်း ဆက်ထိန်းထားသည်။ ပြင်ဆင်ချက်များသည် `feat/admin-panel` branch အတွက်ဖြစ်သည်။

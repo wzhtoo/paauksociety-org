@@ -4,6 +4,7 @@ import { Footer, Header, PageIntro } from './components'
 import { useLanguage } from './i18n'
 import { focusWithoutScroll } from './lib/browser'
 import { LoadingState } from './ui/LoadingState'
+import { useViewportMetrics } from './ui/useViewportMetrics'
 import { Home } from './pages/Home'
 import { About, Application, Contact, Faq, Pariyatti, Resources } from './pages/Pages'
 
@@ -22,6 +23,7 @@ const titles: Record<string, [string, string]> = {
 const AdminApp = lazy(() => import('./admin/AdminApp'))
 
 export default function App() {
+  useViewportMetrics()
   return (
     <Routes>
       <Route

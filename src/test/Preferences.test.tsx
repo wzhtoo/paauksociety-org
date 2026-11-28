@@ -1,97 +1,17 @@
 import { chooseLanguage, renderPage } from './support'
-import { act, screen, within } from '@testing-library/react'
+import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 
-describe('appearance preference', () => {
-  it('supports keyboard selection and restores the warm theme', async () => {
-    const user = userEvent.setup()
-    const view = renderPage()
-    const trigger = screen.getByRole('button', { name: 'Appearance' })
-    await user.click(trigger)
-    expect(document.activeElement).toBe(screen.getByRole('menuitemradio', { name: 'Light' }))
-    await user.keyboard('{End}{Enter}')
-    expect(document.documentElement.dataset.theme).toBe('warm')
-    expect(document.activeElement).toBe(trigger)
-    expect(screen.queryByRole('menu')).toBeNull()
-    view.unmount()
-    renderPage()
-    expect(document.documentElement.dataset.theme).toBe('warm')
-    expect(
-      screen.getByRole('button', { name: 'Appearance' }).querySelector('.lucide-flame'),
-    ).not.toBeNull()
-    await user.click(screen.getByRole('button', { name: 'Appearance' }))
-    await user.keyboard('{Escape}')
-    expect(screen.queryByRole('menu')).toBeNull()
-  })
-
-  it('switches between light and dark and restores the saved choice', async () => {
-    const user = userEvent.setup()
-    const view = renderPage('/contact')
-    expect(document.documentElement.dataset.theme).toBe('light')
-    const darkButton = screen.getByRole('button', { name: 'Appearance' })
-    expect(darkButton.querySelector('.lucide-sun')).not.toBeNull()
-    await user.click(darkButton)
-    await user.click(screen.getByRole('menuitemradio', { name: 'Dark' }))
-    expect(document.documentElement.dataset.theme).toBe('dark')
-    expect(document.documentElement.classList.contains('dark')).toBe(true)
-    expect(document.documentElement.style.colorScheme).toBe('dark')
-    expect(localStorage.getItem('paauk-theme')).toBe('dark')
-    expect(document.documentElement.dataset.theme).toBe('dark')
-    view.unmount()
-    renderPage('/about')
-    const lightButton = screen.getByRole('button', { name: 'Appearance' })
-    expect(lightButton.querySelector('.lucide-moon')).not.toBeNull()
-    await user.click(lightButton)
-    await user.click(screen.getByRole('menuitemradio', { name: 'Light' }))
-    expect(document.documentElement.dataset.theme).toBe('light')
-    expect(localStorage.getItem('paauk-theme')).toBe('light')
-  })
-
-  it('follows device appearance until a manual choice is made', async () => {
-    const user = userEvent.setup()
-    const media = { matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() }
-    vi.stubGlobal(
-      'matchMedia',
-      vi.fn(() => media),
-    )
-    renderPage()
-    expect(document.documentElement.dataset.theme).toBe('dark')
-    expect(localStorage.getItem('paauk-theme')).toBeNull()
-    const onChange = media.addEventListener.mock.calls[0][1]
-    act(() => onChange({ matches: false }))
-    expect(document.documentElement.dataset.theme).toBe('light')
-    await user.click(screen.getByRole('button', { name: 'Appearance' }))
-    await user.click(screen.getByRole('menuitemradio', { name: 'Dark' }))
-    act(() => onChange({ matches: false }))
-    expect(document.documentElement.dataset.theme).toBe('dark')
-  })
-
-  it('keeps the theme when navigating and changing language', async () => {
-    const user = userEvent.setup()
-    renderPage()
-    await user.click(screen.getByRole('button', { name: 'Appearance' }))
-    await user.click(screen.getByRole('menuitemradio', { name: 'Dark' }))
-    await chooseLanguage(user, 'zh')
-    await user.click(within(screen.getByRole('main')).getByRole('link', { name: '认识我们的学会' }))
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('护持佛法。')
-    expect(document.documentElement.dataset.theme).toBe('dark')
-    expect(screen.getByRole('button', { name: '外观' })).toBeTruthy()
-  })
-
-  it('continues to work when saving preferences is blocked', async () => {
-    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
-      throw new Error('Storage blocked')
-    })
-    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
-      throw new Error('Storage blocked')
-    })
-    const user = userEvent.setup()
-    renderPage()
-    await user.click(screen.getByRole('button', { name: 'Appearance' }))
-    await user.click(screen.getByRole('menuitemradio', { name: 'Dark' }))
-    expect(document.documentElement.dataset.theme).toBe('dark')
-  })
+it('ignores a saved dark preference and the device appearance on public pages', () => {
+  localStorage.setItem('paauk-theme', 'dark')
+  const matchMedia = vi.fn(() => ({ matches: true }))
+  vi.stubGlobal('matchMedia', matchMedia)
+  renderPage()
+  expect(screen.queryByRole('button', { name: 'Appearance' })).toBeNull()
+  expect(document.documentElement.hasAttribute('data-theme')).toBe(false)
+  expect(matchMedia).not.toHaveBeenCalled()
+  expect(screen.getByRole('button', { name: 'Language' })).toBeTruthy()
 })
 
 describe('international language selection', () => {
