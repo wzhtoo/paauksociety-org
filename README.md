@@ -44,7 +44,7 @@ GitHub origin uses the account-specific SSH alias: `git@github.com-wzhtoo:wzhtoo
 
 ## Pages and features
 
-- Home, Our society, Pariyatti, Application, Visitor guide, Contact, and Dhamma connections.
+- One continuous public page containing Home, Our society, Pariyatti, Visitor guide, Dhamma connections and Contact. Header/footer links scroll to the matching section without replacing the other content; the active navigation item follows scrolling. Application and Admin retain their dedicated routes.
 - Six languages: English, Myanmar, Simplified Chinese, Thai, Sinhala, and Vietnamese. Navigation, page content, FAQ, contact information, and page titles update together.
 - One fixed monastery palette: ivory, sand, muted gold, and clay accents across the public site, application and admin workspace. There is no appearance switch; saved theme choices and device dark mode do not change the palette. Fonts remain unchanged. UI surfaces, overlays, borders and shadows avoid black.
 - Language preferences are remembered on the device when browser storage is available.
@@ -56,8 +56,9 @@ GitHub origin uses the account-specific SSH alias: `git@github.com-wzhtoo:wzhtoo
 
 ## Content and editing
 
-- `src/content.ts`: navigation, contact details, FAQ, and related links.
+- `src/content.ts`: canonical public-section order, anchor URLs, legacy routes, navigation labels/titles, contact details, FAQ and related links.
 - `src/pages/`: bilingual page content and layouts.
+- `src/pages/SinglePage.tsx` and `useSectionNavigation.ts`: continuous section rendering, active-section tracking and sticky-header scroll spacing. Old URLs such as `/contact`, `/contact-us`, `/faq` and `/paliyati` redirect to their matching `/#section` anchors.
 - `src/i18n.tsx`: supported languages, language state, and translation helpers.
 - `src/locales/catalogue.ts`: Chinese, Thai, Sinhala, and Vietnamese translations, with Myanmar labels for shared controls. English and Myanmar content remain beside each other in the page and content files.
 - `src/palette.css`: the single colour source for public, application, admin and shared dialog UI. Vite derives the browser chrome colour from the ivory token.

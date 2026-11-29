@@ -39,7 +39,7 @@ describe('international language selection', () => {
       renderPage('/contact')
       await chooseLanguage(user, language)
       expect(document.documentElement.lang).toBe(language)
-      expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(heading)
+      expect(screen.getByRole('heading', { name: heading }).textContent).toBe(heading)
       expect(document.title).toContain(title)
       expect(localStorage.getItem('paauk-language')).toBe(language)
       expect(
@@ -67,13 +67,13 @@ describe('international language selection', () => {
   it('restores an additional language and falls back safely for invalid stored values', () => {
     localStorage.setItem('paauk-language', 'vi')
     const view = renderPage('/contact')
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(
+    expect(screen.getByRole('heading', { name: 'Hãy bắt đầu cuộc trò chuyện.' }).textContent).toBe(
       'Hãy bắt đầu cuộc trò chuyện.',
     )
     view.unmount()
     localStorage.setItem('paauk-language', 'unsupported')
     renderPage('/contact')
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(
+    expect(screen.getByRole('heading', { name: 'Let’s begin a conversation.' }).textContent).toBe(
       'Let’s begin a conversation.',
     )
   })

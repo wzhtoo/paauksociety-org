@@ -1,24 +1,14 @@
 import { lazy, Suspense, useEffect, useRef } from 'react'
-import { Link, Route, Routes, useLocation } from 'react-router'
+import { Link, Navigate, Route, Routes, useLocation } from 'react-router'
 import { Footer, Header, PageIntro } from './components'
 import { useLanguage } from './i18n'
 import { focusWithoutScroll } from './lib/browser'
 import { LoadingState } from './ui/LoadingState'
 import { useViewportMetrics } from './ui/useViewportMetrics'
-import { Home } from './pages/Home'
-import { About, Application, Contact, Faq, Pariyatti, Resources } from './pages/Pages'
-
-const titles: Record<string, [string, string]> = {
-  '/': ['A place for the practice of Dhamma', 'တရားဓမ္မ ကျင့်ကြံရာ'],
-  '/about': ['Our society', 'အသင်းအကြောင်း'],
-  '/application': ['Apply to meditate', 'တရားအားထုတ်ရန် လျှောက်ထားခြင်း'],
-  '/pariyatti': ['Pariyatti education', 'ပရိယတ္တိပညာရေး'],
-  '/faq': ['Visitor guide', 'ဧည့်သည်လမ်းညွှန်'],
-  '/contact': ['Contact us', 'ဆက်သွယ်ရန်'],
-  '/links': ['Dhamma connections', 'ဓမ္မဆိုင်ရာ လင့်ခ်များ'],
-  '/paliyati': ['Pariyatti education', 'ပရိယတ္တိပညာရေး'],
-  '/contact-us': ['Contact us', 'ဆက်သွယ်ရန်'],
-}
+import { Application } from './pages/Pages'
+import { SinglePage } from './pages/SinglePage'
+import { useSectionNavigation } from './pages/useSectionNavigation'
+import { publicSectionForLocation, publicSections, sectionHref } from './content'
 
 const AdminApp = lazy(() => import('./admin/AdminApp'))
 
@@ -40,36 +30,53 @@ export default function App() {
 }
 
 function PublicApp() {
-  const { pathname, hash } = useLocation()
-  const { language, t } = useLanguage()
+  const { pathname, hash, key } = useLocation()
+  const { localize, t } = useLanguage()
+  const activeSection = useSectionNavigation()
   const previousPath = useRef(pathname)
   const main = useRef<HTMLElement>(null)
 
   useEffect(() => {
-    const title = titles[pathname.replace(/\/+$/, '') || '/']
-    document.title = `${title ? t(title[0], title[1]) : t('Page not found', 'စာမျက်နှာ မတွေ့ပါ')} · Pa-Auk Society`
-    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView()
-    else if (pathname !== previousPath.current) {
+    const section = publicSectionForLocation(pathname, hash)
+    const title = section
+      ? localize(section.title)
+      : pathname.replace(/\/+$/, '') === '/application'
+        ? t('Apply to meditate', 'တရားအားထုတ်ရန် လျှောက်ထားခြင်း')
+        : t('Page not found', 'စာမျက်နှာ မတွေ့ပါ')
+    document.title = `${title} · Pa-Auk Society`
+  }, [pathname, hash, localize, t])
+
+  useEffect(() => {
+    const target = hash ? document.getElementById(hash.slice(1)) : null
+    if (target) {
+      if (hash === '#home') window.scrollTo(0, 0)
+      else target.scrollIntoView?.({ block: 'start' })
+      focusWithoutScroll(target)
+    } else if (pathname !== previousPath.current || pathname === '/') {
       window.scrollTo(0, 0)
       focusWithoutScroll(main.current)
     }
     previousPath.current = pathname
-  }, [pathname, hash, language, t])
+  }, [pathname, hash, key])
 
   return (
     <>
-      <Header />
-      <main id="main" ref={main} tabIndex={-1}>
+      <Header activeSection={activeSection} />
+      <main id="main" ref={main} tabIndex={-1} className="public-page">
         <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
+          <Route path="/" element={<SinglePage />} />
           <Route path="/application" element={<Application />} />
-          <Route path="/pariyatti" element={<Pariyatti />} />
-          <Route path="/paliyati" element={<Pariyatti />} />
-          <Route path="/faq" element={<Faq />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/contact-us" element={<Contact />} />
-          <Route path="/links" element={<Resources />} />
+          {publicSections
+            .filter((section) => section.id !== 'home')
+            .flatMap((section) =>
+              [section.path, ...section.aliases].map((path) => (
+                <Route
+                  key={path}
+                  path={path}
+                  element={<Navigate to={sectionHref(section.id)} replace />}
+                />
+              )),
+            )}
           <Route
             path="*"
             element={
