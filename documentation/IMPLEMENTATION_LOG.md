@@ -80,6 +80,16 @@
 
 **EN:** Verification passed: 94 frontend tests, 18 database tests and the production build/compatibility guards. Release-mode tests cover removal of the demo entry and redirects from demo/deep links to sign-in; existing tests exercise the retained local demo. Generated JavaScript was checked for absent demo-login markup, sample identity/records and DemoWorkspace chunks, and for the `/admin` redirect. Browser visual/device QA was not performed.
 
+## ၁၁။ Refresh နောက် Admin session ဆက်ရှိခြင်း / Preserve Admin session on refresh — 29 November 2026
+
+**MY:** `persistSession: false` ကြောင့် refresh လုပ်တိုင်း login session ပျောက်နေမှုကို Supabase ၏ ရှိပြီးသား browser persistence ဖွင့်၍ ပြင်သည်။ Automatic token refresh နှင့် session restore ကို SDK က ဆက်တာဝန်ယူပြီး password မသိမ်းပါ။ ရှိပြီးသား Sign out flow က သိမ်းထားသော session ကို ဖျက်သည်။ Staff profile ကို reload တွင် ပြန်စစ်သော existing flow နှင့် database permissions မပြောင်းပါ။ Duplicate audit တွင် SDK ၏ storage/fallback ကို ပြန်သုံး၍ session store အသစ် မထည့်ပါ။
+
+**EN:** Enabled Supabase's existing browser persistence to fix refreshes dropping the session under `persistSession: false`. The SDK handles automatic token refresh and restoration without storing passwords, and the existing Sign out flow removes the saved session. Reload-time staff checks and database permissions are unchanged. The duplicate audit reuses SDK storage/fallback behavior without adding a second session store.
+
+**MY:** Verification — frontend tests ၉၆ ခု၊ database tests ၁၈ ခုနှင့် TypeScript/production build/compatibility guards အောင်မြင်သည်။ Network mock ဖြင့် actual Supabase client ကိုသုံးသော regression tests က app client အသစ်ပြန်ဖန်တီးသည့်အခါ session ပြန်ရခြင်း၊ password မသိမ်းခြင်းနှင့် Sign out နောက် client အသစ်တွင် session မရှိတော့ခြင်းကို စစ်သည်။ Browser visual/device QA မလုပ်ထားပါ။
+
+**EN:** Verification passed: 96 frontend tests, 18 database tests and TypeScript/production build/compatibility guards. Regression tests use the actual configured Supabase client with mocked network responses to verify restoration in a fresh app client, absence of stored passwords and no session after sign-out followed by another fresh client. Browser visual/device QA was not performed.
+
 ## နောက်ဆုံးစစ်ဆေးမှုအထောက်အထား / Latest verification evidence
 
 - **MY:** Palette batch တွင် frontend tests **၈၇ ခု** နှင့် database tests **၁၈ ခု** အောင်မြင်ခဲ့သည်။ Toolbar CSS batch တွင် production build၊ compatibility guard နှင့် generated toolbar rule ကို စစ်ပြီး အောင်မြင်ခဲ့သည်။ **EN:** The palette batch passed **87 frontend tests** and **18 database tests**. The toolbar CSS batch passed the production build, compatibility guard and generated toolbar-rule check.
