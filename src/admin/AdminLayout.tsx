@@ -21,6 +21,7 @@ import { can, dateLabel, roles } from './domain'
 import { useAdmin } from './context'
 import { useAdminText } from './copy'
 import { Avatar, SavedNotice } from './components'
+import { AccountMenu } from './AccountMenu'
 
 const navigation = [
   { path: '', label: 'Overview', icon: LayoutDashboard, permission: 'applications.read' },
@@ -167,7 +168,7 @@ export function AdminLayout({ base, onSignOut }: { base: string; onSignOut: () =
             </form>
             <LanguagePicker />
             <span className="admin-header-avatar">
-              <Avatar name={profile.full_name} small />
+              <AccountMenu profile={profile} demo={demo} onSignOut={onSignOut} />
             </span>
           </div>
         </header>

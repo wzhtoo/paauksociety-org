@@ -29,7 +29,7 @@ These rules apply to every change in this repository, including future batches.
 ### Reusable UI components
 
 - Reuse the shared header, footer, navigation, sidebar patterns, forms, tables, and loading states wherever applicable.
-- Shared site components live in `src/components.tsx`; the language control lives in `src/Preferences.tsx` and uses `src/ui/PreferenceMenu.tsx` for positioning, keyboard input, focus, and dismissal. Header control styling belongs only in `src/preferences.css`. Public/admin mobile navigation uses the shared left drawer in `src/ui/Modal.tsx` and `src/ui/modal.css`. Application-specific components belong in `src/application/`.
+- Shared site components live in `src/components.tsx`; the language control lives in `src/Preferences.tsx` and uses `src/ui/PreferenceMenu.tsx` for selection. Language and account menus share `src/ui/DropdownMenu.tsx` for positioning, keyboard input, focus, and dismissal. The admin identity/actions live in `src/admin/AccountMenu.tsx`. Header control styling belongs only in `src/preferences.css`. Public/admin mobile navigation uses the shared left drawer in `src/ui/Modal.tsx` and `src/ui/modal.css`. Application-specific components belong in `src/application/`.
 - Promote components to a shared location when multiple features need them. Keep feature-specific behavior with its feature.
 - Preserve responsive layout, keyboard support, focus management, the fixed palette, and all supported languages when modifying shared UI.
 

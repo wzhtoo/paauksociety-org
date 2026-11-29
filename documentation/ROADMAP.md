@@ -6,7 +6,11 @@
 
 ## P1 — Live Supabase အသက်သွင်းခြင်း / Activate live Supabase
 
-**အခြေအနေ / Status:** စီစဉ်ထားသည် / Planned. **Dependency:** Project owner access နှင့် browser-safe configuration / Project owner access and browser-safe configuration.
+**အခြေအနေ / Status:** တစ်စိတ်တစ်ပိုင်း စစ်ဆေးပြီး / Partially verified (29 November 2026). **Dependency:** Project owner access နှင့် browser-safe configuration / Project owner access and browser-safe configuration.
+
+**MY:** User က migrations နှစ်ခု၊ authentication user နှင့် first-admin bootstrap ကို Supabase dashboard မှ အောင်မြင်စွာ လုပ်ပြီး Vercel Production variables ထည့်ကာ redeploy လုပ်ထားသည်။ Publishable key value ရှေ့တွင် variable name ပါနေမှုကို ပြင်ပြီးနောက် user က Admin ဝင်နိုင်ကြောင်း အတည်ပြုထားသည်။ Hosted data persistence၊ role/scope/capacity/concurrency နှင့် recovery email စစ်ဆေးမှုများ ကျန်နေသဖြင့် P1 ကို complete မသတ်မှတ်ရသေးပါ။
+
+**EN:** The owner successfully applied both migrations, created an authentication user and bootstrapped the first administrator through the Supabase dashboard, then configured and redeployed Vercel Production. After removing an environment-variable name accidentally included in the publishable-key value, the owner confirmed Admin sign-in. Hosted persistence, role/scope/capacity/concurrency and recovery-email checks remain pending, so P1 is not complete.
 
 **MY:** [Supabase setup guide](../supabase/README.md) ကို အဓိက runbook အဖြစ် သုံးပါ။ Project ဖန်တီးခြင်း၊ migrations ကို အစဉ်အတိုင်း apply လုပ်ခြင်း၊ ပထမ authentication account နှင့် admin profile သတ်မှတ်ခြင်း၊ Auth redirect/email settings နှင့် local/Vercel environment variables တို့ကို ချိတ်ဆက်ပါ။ ရှိပြီးသား project/database ရှိလာလျှင် migrations apply ပြီး/မပြီး အရင်စစ်ပါ။
 

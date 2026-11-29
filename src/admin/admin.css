@@ -1800,7 +1800,9 @@
     font-size: 0.875rem;
   }
   .admin-header-avatar {
-    display: none;
+    display: inline-flex;
+    margin-left: 2px;
+    padding-left: 6px;
   }
   .admin-header-actions {
     gap: 5px;
