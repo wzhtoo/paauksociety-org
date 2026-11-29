@@ -19,6 +19,64 @@ vi.mock('../admin/supabase', () => ({
 }))
 
 describe('admin workspace', () => {
+  it('opens the account menu, shows the current identity and signs out to staff sign-in', async () => {
+    const user = userEvent.setup()
+    renderPage('/admin/demo/applications')
+    const trigger = await screen.findByRole('button', { name: 'Account menu' })
+    await user.click(trigger)
+    const menu = screen.getByRole('menu', { name: 'Account menu' })
+    expect(within(menu).getByText(demoUser.full_name)).toBeTruthy()
+    expect(within(menu).getByText(demoUser.email)).toBeTruthy()
+    expect(within(menu).getByText('Administrator')).toBeTruthy()
+    expect(within(menu).getByRole('menuitem', { name: 'Sign in' }).getAttribute('href')).toBe(
+      '/admin',
+    )
+    await user.click(within(menu).getByRole('menuitem', { name: 'Sign out' }))
+    expect(await screen.findByRole('heading', { name: 'Welcome back.' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Sign in' })).toBeTruthy()
+    expect(screen.queryByRole('menu')).toBeNull()
+  })
+
+  it('supports keyboard navigation, focus restoration and outside dismissal for the account menu', async () => {
+    const user = userEvent.setup()
+    renderPage('/admin/demo')
+    const trigger = await screen.findByRole('button', { name: 'Account menu' })
+    trigger.focus()
+    await user.keyboard('{ArrowUp}')
+    expect(document.activeElement).toBe(screen.getByRole('menuitem', { name: 'Sign out' }))
+    await user.keyboard('{Home}')
+    expect(document.activeElement).toBe(
+      screen.getByRole('menuitem', { name: 'Return to website' }),
+    )
+    await user.keyboard('s')
+    expect(document.activeElement).toBe(screen.getByRole('menuitem', { name: 'Sign in' }))
+    await user.keyboard('{Escape}')
+    expect(screen.queryByRole('menu')).toBeNull()
+    expect(document.activeElement).toBe(trigger)
+    await user.click(trigger)
+    await user.click(document.body)
+    expect(screen.queryByRole('menu')).toBeNull()
+    await user.click(trigger)
+    await user.keyboard('{End}{ArrowUp} ')
+    expect(await screen.findByRole('heading', { name: 'Welcome back.' })).toBeTruthy()
+  })
+
+  it('keeps the Myanmar account menu inside a 320px viewport', async () => {
+    vi.stubGlobal('innerWidth', 320)
+    vi.stubGlobal('innerHeight', 480)
+    const user = userEvent.setup()
+    renderPage('/admin/demo')
+    await screen.findByRole('button', { name: 'Account menu' })
+    await chooseLanguage(user, 'my')
+    await user.click(screen.getByRole('button', { name: 'အကောင့် မီနူး' }))
+    const menu = screen.getByRole('menu', { name: 'အကောင့် မီနူး' })
+    expect(menu.parentElement).toBe(document.body)
+    expect(menu.style.left).toBe('12px')
+    expect(menu.style.width).toBe('296px')
+    expect(within(menu).getByRole('menuitem', { name: 'ထွက်ရန်' })).toBeTruthy()
+    expect(within(menu).getByRole('menuitem', { name: 'ဝင်ရောက်ရန်' })).toBeTruthy()
+  })
+
   it.each([320, 375, 414])(
     'keeps one semantic application table at a %s px phone width',
     async (width) => {

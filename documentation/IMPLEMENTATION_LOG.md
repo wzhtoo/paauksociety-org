@@ -52,6 +52,20 @@
 
 **EN:** `7569931` — Git fetch confirms that [PR #1](https://github.com/wzhtoo/paauksociety-org/pull/1) merged the admin branch into `main`. The `docs/bilingual-workflow` batch moves the history into `documentation/` and adds the bilingual index, workflow, roadmap and Codex handoff. It does not change runtime code.
 
+## ၉။ Admin account menu — 29 November 2026
+
+**MY:** Header ရှိ initials avatar ကို dropdown trigger အဖြစ် ပြောင်းပြီး account name/email/role၊ website ပြန်သွားရန်နှင့် Sign out ကို ထည့်သည်။ Demo တွင် Sign in ပါရှိပြီး Sign out သည် ရှိပြီးသား sign-in flow သို့ ပြန်သွားသည်။ Avatar/menu ကို ဖုန်းတွင်ပါ သုံးနိုင်ပြီး labels များကို language ခြောက်မျိုးဖြင့် ထည့်သည်။ Language နှင့် account menu နှစ်ခုစလုံးက shared `DropdownMenu` မှ keyboard navigation၊ Escape/outside dismissal၊ focus restoration နှင့် viewport bounds ကို ယူသည်။ အရောင်နှင့် fonts ကို မူလ owner များမှ ဆက်သုံးသည်။
+
+**EN:** Replaced the header initials with an account dropdown showing the current name, email and role, a website link and Sign out. The demo also offers Sign in; Sign out uses the existing return-to-sign-in flow. The avatar/menu remains available on phones, with labels in all six languages. Language and account menus share `DropdownMenu` for keyboard navigation, Escape/outside dismissal, focus restoration and viewport bounds. Existing palette and font owners are reused.
+
+**MY:** Duplicate audit တွင် ရှိပြီးသား language-menu behavior ကို shared owner ထဲ ထုတ်၍ ပြန်သုံးပြီး menu item styles ကို ပေါင်းထားသည်။ Browser access host မရသဖြင့် visual screenshot/device QA ကို မလုပ်နိုင်ခဲ့ပါ။ Automated checks သည် ထိုစစ်ဆေးမှုအစား မထိုးပါ။
+
+**EN:** The duplicate audit extracted and reused existing language-menu behavior and unified menu-item styles. Browser access was unavailable, so screenshot/device QA could not be performed; automated checks do not replace it.
+
+**MY:** Verification — frontend tests ၉၀ ခုနှင့် database tests ၁၈ ခု အောင်မြင်သည်။ TypeScript၊ production build၊ policy drift နှင့် browser-compatibility guards အောင်မြင်သည်။ Account menu အတွက် identity၊ Sign in/Sign out navigation၊ keyboard/typeahead၊ Escape/outside dismissal၊ focus restoration နှင့် 320px Myanmar viewport ကို စမ်းထားသည်။
+
+**EN:** Verification passed: 90 frontend tests, 18 database tests, TypeScript, production build, policy drift and browser-compatibility guards. Account-menu coverage includes identity, Sign in/Sign out navigation, keyboard/typeahead behavior, Escape/outside dismissal, focus restoration and a 320px Myanmar viewport.
+
 ## နောက်ဆုံးစစ်ဆေးမှုအထောက်အထား / Latest verification evidence
 
 - **MY:** Palette batch တွင် frontend tests **၈၇ ခု** နှင့် database tests **၁၈ ခု** အောင်မြင်ခဲ့သည်။ Toolbar CSS batch တွင် production build၊ compatibility guard နှင့် generated toolbar rule ကို စစ်ပြီး အောင်မြင်ခဲ့သည်။ **EN:** The palette batch passed **87 frontend tests** and **18 database tests**. The toolbar CSS batch passed the production build, compatibility guard and generated toolbar-rule check.
