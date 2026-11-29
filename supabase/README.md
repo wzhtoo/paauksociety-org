@@ -1,13 +1,13 @@
 # Admin panel — Supabase setup
 
-ဤလမ်းညွှန်သည် repository ရှိ Admin panel အတွက် ဖြစ်သည်။ **Supabase project မဖန်တီး/မချိတ်ထားသေးသဖြင့် live database၊ staff account နှင့် email delivery ကို ဤအဆင့်တွင် အသက်မသွင်းရသေးပါ။** နမူနာကို `/admin/demo` တွင် စမ်းနိုင်သည်။ Bilingual workflow နှင့် နောက်လုပ်ငန်းများအတွက် [documentation index](../documentation/README.md) ကို ကြည့်ပါ။
+ဤလမ်းညွှန်သည် repository ရှိ Admin panel ကို Supabase ဖြင့် ချိတ်ဆက်ရန် ဖြစ်သည်။ လက်ရှိ activation နှင့် ဆက်စစ်ရန်ကျန်သည့်အချက်များကို [roadmap](../documentation/ROADMAP.md) တွင် မှတ်ထားသည်။ နမူနာကို `npm run dev` ဖြင့် local development server ၏ `/admin/demo` တွင်သာ စမ်းနိုင်သည်။ Production/Preview release builds တွင် demo ကို ပိတ်ထားသည်။ Bilingual workflow နှင့် နောက်လုပ်ငန်းများအတွက် [documentation index](../documentation/README.md) ကို ကြည့်ပါ။
 
 ## ၁။ အသုံးပြုနိုင်သည့်စာမျက်နှာများ
 
 | URL                       | လုပ်ဆောင်ချက်                                                                      |
 | ------------------------- | ------------------------------------------------------------------------------ |
 | `/admin`                  | Live staff login နှင့် dashboard                                                  |
-| `/admin/demo`             | Memory-only နမူနာ dashboard                                                     |
+| `/admin/demo`             | Local development တွင်သာ ရသော memory-only နမူနာ dashboard                        |
 | `/admin/applications`     | Search၊ status/centre filter၊ sorting၊ pagination၊ CSV export နှင့် manual intake |
 | `/admin/applications/:id` | Application dossier၊ status/centre ပြောင်းခြင်းနှင့် internal notes                 |
 | `/admin/centres`          | ရိပ်သာအသစ်ထည့်/ပြင်၊ capacity နှင့် admissions active/paused စီမံခြင်း                     |
@@ -15,7 +15,7 @@
 | `/admin/activity`         | Database က အလိုအလျောက်ရေးသည့် activity log                                          |
 | `/admin/reset-password`   | Password recovery link မှ စကားဝှက်အသစ် သတ်မှတ်ခြင်း                                    |
 
-Demo တွင် live URLs နေရာ၌ `/admin/demo/...` ကို အသုံးပြုသည်။ Demo ရှိ အမည်၊ ရိပ်သာခွဲ၊ capacities၊ email နှင့် phone တို့သည် **သရုပ်ပြဒေတာ** များသာဖြစ်သည်။ အမှန်တကယ်သော affiliation/အရေအတွက်ဟု မယူဆရ။ Demo ပြင်ဆင်ချက်များသည် page မှထွက်ခြင်း၊ reload လုပ်ခြင်းဖြင့် ပျောက်မည်။ Production database သို့ မကူးသွားပါ။
+Local demo တွင် live URLs နေရာ၌ `/admin/demo/...` ကို အသုံးပြုသည်။ Demo ရှိ အမည်၊ ရိပ်သာခွဲ၊ capacities၊ email နှင့် phone တို့သည် **သရုပ်ပြဒေတာ** များသာဖြစ်သည်။ အမှန်တကယ်သော affiliation/အရေအတွက်ဟု မယူဆရ။ Demo ပြင်ဆင်ချက်များသည် page မှထွက်ခြင်း၊ reload လုပ်ခြင်းဖြင့် ပျောက်မည်။ Sample repository သည် release bundle ထဲ မပါဘဲ Production/Preview ရှိ `/admin/demo/...` links များသည် `/admin` သို့ ပြန်ညွှန်သည်။ Production database သို့ demo records မကူးသွားပါ။
 
 ## ၂။ Supabase project ဖန်တီးခြင်း
 
@@ -97,7 +97,7 @@ Administrator က ကိုယ့် account ၏ role/access ကို ဤ panel
 1. Vercel project ၏ **Settings → Environment Variables** တွင် အထက်ပါ `VITE_SUPABASE_URL` နှင့် `VITE_SUPABASE_PUBLISHABLE_KEY` ကို ထည့်ပါ။ ယခု branch ကို စမ်းရန် **Preview** environment ကို သတ်မှတ်ပါ။ Live production အတွက် သီးခြား project/database သုံးလိုလျှင် environment values ကို ခွဲပါ။
 2. Environment variables မပြင်မီ ရှိပြီးသား values ရှိမရှိ စစ်ပါ။ Values အသစ်ထည့်ပြီးနောက် ဤ branch ၏ Preview deployment ကို Redeploy လုပ်ပါ။ Vite build က build time တွင် values ကို ယူသည်။
 3. Preview URL မှ `/admin`၊ `/admin/applications`၊ `/admin/centres` ကို တိုက်ရိုက်ဖွင့်/refresh လုပ်စမ်းပါ။ Admin SPA rewrite သည် ရှိပြီးသား `vercel.json` ကိုပဲ အသုံးပြုသည်။
-4. `/admin/demo` သည် နမူနာဒေတာဖြင့်ပဲ ဆက်အလုပ်လုပ်ရမည်။ Live account နှင့် database သို့ ပေါင်းမသွားရ။
+4. Preview/Production release builds တွင် Login ၏ demo ခလုတ် မပေါ်ဘဲ `/admin/demo` နှင့် nested links များသည် `/admin` သို့ ပြန်သွားရမည်။ `npm run dev` ၏ local demo ကသာ နမူနာဒေတာဖြင့် အလုပ်လုပ်ရမည်။ Live account နှင့် database သို့ ပေါင်းမသွားရ။
 5. Application/centre ပြင်ဆင်ချက်ကို သိမ်းပြီး page reload နောက်တွင် live database မှ ပြန်ရကြောင်း စမ်းပါ။ ဤ implementation သည် authentication token ကို persistent browser storage တွင် မသိမ်းသောကြောင့် reload လုပ်လျှင် staff login ပြန်လိုသည်။ Shared computer များတွင် Sign out ကို အသုံးပြုပါ။
 6. Branch ကို စစ်ဆေးပြီးမှ `main` ထဲ merge လုပ်ပါ။ ယခုအဆင့်တွင် `main` ထဲ မပေါင်းထားပါ။ Production deployment အတွက် **Production** env variables နှင့် reset URLs ကို သီးခြားစစ်ရမည်။ [Supabase React setup](https://supabase.com/docs/guides/auth/quickstarts/react), [Vercel env variables](https://vercel.com/docs/environment-variables)
 
