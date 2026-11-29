@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'reac
 import { Download, FilePlus2, Search, Mail, Phone, CalendarDays, ShieldCheck } from 'lucide-react'
 import { useLanguage } from '../i18n'
 import { Modal } from '../ui/Modal'
+import { paginationRange } from '../ui/pagination'
 import { useApplicationText } from '../application/copy'
 import {
   identityFields,
@@ -423,10 +424,7 @@ export function Applications({ base }: { base: string }) {
           ? one.full_name.localeCompare(two.full_name)
           : two.submitted_at.localeCompare(one.submitted_at),
     )
-  const page = Math.min(
-    Math.max(1, Math.floor(Number(params.get('page'))) || 1),
-    Math.max(1, Math.ceil(filtered.length / pageSize)),
-  )
+  const { page, start, end } = paginationRange(Number(params.get('page')), pageSize, filtered.length)
   const change = (key: string, value: string) => {
     const next = new URLSearchParams(params)
     next.set(key, value)
@@ -530,7 +528,7 @@ export function Applications({ base }: { base: string }) {
         {filtered.length ? (
           <>
             <ApplicationTable
-              items={filtered.slice((page - 1) * pageSize, page * pageSize)}
+              items={filtered.slice(start, end)}
               base={base}
             />
             <Pagination

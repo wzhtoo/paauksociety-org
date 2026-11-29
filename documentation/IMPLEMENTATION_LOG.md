@@ -90,6 +90,20 @@
 
 **EN:** Verification passed: 96 frontend tests, 18 database tests and TypeScript/production build/compatibility guards. Regression tests use the actual configured Supabase client with mocked network responses to verify restoration in a fresh app client, absence of stored passwords and no session after sign-out followed by another fresh client. Browser visual/device QA was not performed.
 
+## ၁၂။ Shared code နှင့် dead-code audit / Shared-code cleanup — 29 November 2026
+
+**MY:** User သတ်မှတ်ထားသော DRY၊ Single Source of Truth၊ reusable UI၊ separation of concerns နှင့် duplicate audit အတိုင်း source imports/exports၊ repeated validation/blocks၊ CSS selectors၊ public images နှင့် permission/API owners ကို စစ်သည်။ Email နှင့် calendar-date validation ကို `src/lib/validation.ts` တစ်နေရာမှ သုံးစေပြီး Admin intake က မရှိသော calendar dates ကို လက်ခံနေမှုကို ပြင်သည်။ Pagination တွက်ချက်မှုကို `src/ui/pagination.ts` မှ application list၊ activity list နှင့် pagination controls သုံးခုလုံးက ပြန်သုံးသည်။ Admin language ordering ကို canonical language list မှ ယူပြီး translation callbacks ကို တည်ငြိမ်စေသည်။
+
+**EN:** Audited source imports/exports, repeated validation/blocks, CSS selectors, public images and permission/API ownership against the requested five engineering rules. Email and calendar-date validation now share `src/lib/validation.ts`, fixing staff intake accepting impossible calendar dates. Application/activity lists and pagination controls share `src/ui/pagination.ts`. Admin language ordering comes from the canonical language list, and translation callbacks remain stable between language changes.
+
+**MY:** မသုံးတော့သော application page အဟောင်း၏ CSS classes ၇ ခု၊ rules ၂၁ ခု၊ selector entries ၂၄ ခု (၁၀၅ လိုင်း) ကို ဖျက်သည်။ Module အပြင်တွင် မသုံးသော exports ၄ ခုကို private လုပ်ပြီး လက်ရှိလိုအပ်သော functions/types ကို ဆက်ထားသည်။ Phone digit counting ထပ်နေမှုကိုလည်း ပေါင်းသည်။ Shared Sidebar/Header/Table/Form/Loading/Menu၊ `policy.json` မှ permissions/transitions၊ `domain.ts` မှ API types နှင့် Supabase adapter/SQL boundary ကို စစ်ပြီး ဆက်သုံးသည်။ Runtime-generated tone/donut classes၊ အသုံးပြုနေသော public images၊ local-only demo နှင့် applied migrations ကို ထိန်းထားသည်။
+
+**EN:** Removed seven obsolete application-page CSS classes across 21 rules and 24 selector entries (105 lines). Four exports without external consumers became private while retaining their required functions/types, and repeated phone digit counting was consolidated. Verified existing shared Sidebar/Header/Table/Form/Loading/Menu components, `policy.json` permissions/transitions, `domain.ts` API types and the Supabase adapter/SQL boundary. Retained runtime-generated tone/donut classes, referenced public images, the local-only demo and applied migrations.
+
+**MY:** Verification — frontend tests ၉၈ ခုနှင့် database tests ၁၈ ခု၊ TypeScript၊ production build၊ policy drift၊ compatibility guards နှင့် diff check အောင်မြင်သည်။ Regression tests သည် pagination/filter navigation နှင့် invalid/leap-day intake ကို စစ်သည်။ Static analysis သည် references နှင့် repeated blocks ကိုသာ ကန့်သတ်စစ်နိုင်ပြီး semantic duplication အားလုံးမရှိကြောင်း သက်သေမဟုတ်ပါ။ Browser visual/device QA မလုပ်ထားပါ။
+
+**EN:** Verification passed: 98 frontend tests, 18 database tests, TypeScript, production build, policy drift, compatibility guards and diff checks. Regression coverage exercises pagination/filter navigation and invalid/leap-day intake. Static analysis is bounded to references and repeated blocks, not proof that all semantic duplication is absent. Browser visual/device QA was not performed.
+
 ## နောက်ဆုံးစစ်ဆေးမှုအထောက်အထား / Latest verification evidence
 
 - **MY:** Palette batch တွင် frontend tests **၈၇ ခု** နှင့် database tests **၁၈ ခု** အောင်မြင်ခဲ့သည်။ Toolbar CSS batch တွင် production build၊ compatibility guard နှင့် generated toolbar rule ကို စစ်ပြီး အောင်မြင်ခဲ့သည်။ **EN:** The palette batch passed **87 frontend tests** and **18 database tests**. The toolbar CSS batch passed the production build, compatibility guard and generated toolbar-rule check.

@@ -2,6 +2,7 @@ import { cloneElement, isValidElement, useId, useState } from 'react'
 import type { ReactElement, ReactNode } from 'react'
 import { Link } from 'react-router'
 import { DataTable } from '../ui/DataTable'
+import { paginationRange } from '../ui/pagination'
 import { CheckCircle2, FileText, X } from 'lucide-react'
 import { useLanguage } from '../i18n'
 import { useAdminText, errorText } from './copy'
@@ -268,20 +269,21 @@ export function Pagination({
   onChange: (page: number) => void
 }) {
   const a = useAdminText()
+  const range = paginationRange(page, pageSize, total)
   return (
     <div className="admin-pagination">
       <span>
-        {total ? (page - 1) * pageSize + 1 : 0}–{Math.min(page * pageSize, total)}{' '}
+        {total ? range.start + 1 : 0}–{range.end}{' '}
         <span className="admin-muted">/ {total}</span>
       </span>
       <div>
-        <button onClick={() => onChange(page - 1)} disabled={page <= 1}>
+        <button onClick={() => onChange(range.page - 1)} disabled={range.page <= 1}>
           {a('Previous')}
         </button>
         <span>
-          {page} / {Math.max(1, Math.ceil(total / pageSize))}
+          {range.page} / {range.pageCount}
         </span>
-        <button onClick={() => onChange(page + 1)} disabled={page * pageSize >= total}>
+        <button onClick={() => onChange(range.page + 1)} disabled={range.page >= range.pageCount}>
           {a('Next')}
         </button>
       </div>

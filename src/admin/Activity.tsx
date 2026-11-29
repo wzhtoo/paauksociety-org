@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Activity as ActivityIcon, Building2, FileText, Users } from 'lucide-react'
 import { useLanguage } from '../i18n'
+import { paginationRange } from '../ui/pagination'
 import { useAdmin } from './context'
 import { useAdminText } from './copy'
 import { dateLabel } from './domain'
@@ -12,6 +13,7 @@ export function Activity() {
   const { language } = useLanguage()
   const [entity, setEntity] = useState('all')
   const [page, setPage] = useState(1)
+  const pageSize = 12
   const items = data.activity
     .filter(
       (item) =>
@@ -19,7 +21,7 @@ export function Activity() {
         (scope === 'all' || item.centre_id === scope),
     )
     .sort((one, two) => two.created_at.localeCompare(one.created_at))
-  const current = Math.min(page, Math.max(1, Math.ceil(items.length / 12)))
+  const { page: current, start, end } = paginationRange(page, pageSize, items.length)
   return (
     <>
       <PageHeading
@@ -54,7 +56,7 @@ export function Activity() {
         {items.length ? (
           <>
             <div className="admin-audit-list">
-              {items.slice((current - 1) * 12, current * 12).map((item) => {
+              {items.slice(start, end).map((item) => {
                 const Icon =
                   item.entity === 'application'
                     ? FileText
@@ -105,7 +107,7 @@ export function Activity() {
                 )
               })}
             </div>
-            <Pagination page={current} pageSize={12} total={items.length} onChange={setPage} />
+            <Pagination page={current} pageSize={pageSize} total={items.length} onChange={setPage} />
           </>
         ) : (
           <EmptyState

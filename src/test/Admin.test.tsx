@@ -199,6 +199,26 @@ describe('admin workspace', () => {
     expect(within(updated).getByText('Confirmed arrival details by phone.')).toBeTruthy()
   })
 
+  it('paginates applications and returns to the first page when search narrows the results', async () => {
+    const user = userEvent.setup()
+    renderPage('/admin/demo/applications')
+    expect(await screen.findByRole('link', { name: 'May Thiri' })).toBeTruthy()
+    await user.click(screen.getByRole('button', { name: 'Next' }))
+    expect(screen.queryByRole('link', { name: 'May Thiri' })).toBeNull()
+    await user.click(screen.getByRole('button', { name: 'Previous' }))
+    expect(screen.getByRole('link', { name: 'May Thiri' })).toBeTruthy()
+    await user.click(screen.getByRole('button', { name: 'Next' }))
+    await user.type(
+      within(screen.getByRole('main')).getByRole('searchbox', { name: 'Search applications…' }),
+      'May Thiri',
+    )
+    expect(screen.getByRole('link', { name: 'May Thiri' })).toBeTruthy()
+    expect((screen.getByRole('button', { name: 'Next' }) as HTMLButtonElement).disabled).toBe(true)
+    expect((screen.getByRole('button', { name: 'Previous' }) as HTMLButtonElement).disabled).toBe(
+      true,
+    )
+  })
+
   it('records manual intake and displays it in the application list', async () => {
     const user = userEvent.setup()
     renderPage('/admin/demo/applications')
@@ -332,6 +352,25 @@ describe('shared admin rules', () => {
         departure: '2027-01-01',
       }),
     ).toBe('Enter a valid email address.')
+  })
+  it('accepts leap-day intake but rejects impossible calendar dates', () => {
+    const input = {
+      full_name: 'Test Practitioner',
+      country: 'Myanmar',
+      email: 'staff@example.org',
+      phone: '+959123456789',
+      practitioner: 'lay' as const,
+      centre_id: 'pol',
+      arrival: '2028-02-29',
+      departure: '2028-03-01',
+    }
+    expect(validateIntake(input)).toBeNull()
+    for (const arrival of ['2027-02-29', '2027-04-31']) {
+      expect(validateIntake({ ...input, arrival })).toBe('Departure must be after arrival.')
+    }
+    expect(validateIntake({ ...input, departure: '2028-02-30' })).toBe(
+      'Departure must be after arrival.',
+    )
   })
   it('leaves real applicant details out of browser persistence', async () => {
     const spy = vi.spyOn(Storage.prototype, 'setItem')

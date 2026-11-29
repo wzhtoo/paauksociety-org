@@ -13,7 +13,7 @@ export const languages = [
 export type Language = (typeof languages)[number]['code']
 export type AdditionalLanguage = Exclude<Language, 'en' | 'my'>
 export type Localized = { en: string; my: string }
-export function isLanguage(value: unknown): value is Language {
+function isLanguage(value: unknown): value is Language {
   return languages.some((language) => language.code === value)
 }
 type LanguageContextValue = {
