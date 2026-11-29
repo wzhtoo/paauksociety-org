@@ -1,5 +1,6 @@
 import type { ApplicationText } from './copy'
 import { createRegionFormatter } from '../lib/browser'
+import { isValidDate, isValidEmail } from '../lib/validation'
 
 export const emptyApplication = {
   fullName: '',
@@ -209,7 +210,7 @@ export const stepDescriptions: ApplicationText[] = [
   'Take a moment to check everything.',
 ]
 export const isOrdained = (data: ApplicationData) => ['monk', 'novice', 'nun'].includes(data.status)
-export const hasHealthDetails = (data: ApplicationData) =>
+const hasHealthDetails = (data: ApplicationData) =>
   data.physicalCondition === 'yes' || data.mentalCondition === 'yes'
 export function fieldsForStep(step: number, data: ApplicationData): Field[] {
   if (step === 0) return identityFields
@@ -240,14 +241,6 @@ export function todayInMyanmar() {
   const get = (type: string) => parts.find((part) => part.type === type)!.value
   return `${get('year')}-${get('month')}-${get('day')}`
 }
-function validDate(value: string) {
-  const date = new Date(`${value}T00:00:00Z`)
-  return (
-    /^\d{4}-\d{2}-\d{2}$/.test(value) &&
-    !Number.isNaN(date.valueOf()) &&
-    date.toISOString().slice(0, 10) === value
-  )
-}
 export function validateStep(
   step: number,
   data: ApplicationData,
@@ -266,16 +259,14 @@ export function validateStep(
       errors[field.key] = 'Please choose an option.'
     if (field.type === 'country' && !countryCodes.includes(value))
       errors[field.key] = 'Please choose an option.'
-    if (field.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))
+    if (field.type === 'email' && !isValidEmail(value))
       errors[field.key] = 'Enter a valid email address.'
-    if (
-      field.type === 'tel' &&
-      (!/^[+\d\s().-]+$/.test(value) ||
-        value.replace(/\D/g, '').length < 6 ||
-        value.replace(/\D/g, '').length > 18)
-    )
-      errors[field.key] = 'Enter a valid phone number.'
-    if (field.type === 'date' && !validDate(value)) errors[field.key] = 'Enter a valid date.'
+    if (field.type === 'tel') {
+      const digits = value.replace(/\D/g, '').length
+      if (!/^[+\d\s().-]+$/.test(value) || digits < 6 || digits > 18)
+        errors[field.key] = 'Enter a valid phone number.'
+    }
+    if (field.type === 'date' && !isValidDate(value)) errors[field.key] = 'Enter a valid date.'
   }
   if (
     step === 0 &&

@@ -1,3 +1,4 @@
+import { useCallback } from 'react'
 import { useLanguage } from '../i18n'
 import type { Language } from '../i18n'
 import { applicationRows } from './messages'
@@ -12,5 +13,5 @@ export const applicationCopy = Object.fromEntries(
 ) as Record<ApplicationText, Message>
 export function useApplicationText() {
   const { language } = useLanguage()
-  return (key: ApplicationText) => applicationCopy[key][language]
+  return useCallback((key: ApplicationText) => applicationCopy[key][language], [language])
 }

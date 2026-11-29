@@ -700,93 +700,6 @@ p {
 .location-feature p:not(.eyebrow) {
   margin-bottom: 25px;
 }
-.application-layout {
-  display: grid;
-  grid-template-columns: 1.1fr 0.85fr;
-  gap: 100px;
-  align-items: flex-start;
-}
-.application-steps {
-  margin-block: 40px 35px;
-}
-.application-steps article {
-  display: flex;
-  gap: 23px;
-  margin-bottom: 30px;
-}
-.application-steps h3 {
-  margin-bottom: 10px;
-  font-size: 27px;
-}
-.application-steps p {
-  font-size: 16px;
-}
-.step-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-gold);
-  width: 50px;
-  height: 50px;
-  border: 1px solid var(--border);
-  flex-shrink: 0;
-  border-radius: 50%;
-}
-.application-panel {
-  padding: 35px;
-  background: var(--surface-raised);
-  border-top: 3px solid var(--text-gold);
-}
-.application-panel > h3 {
-  margin-block: 16px 18px;
-  font-size: 36px;
-}
-.application-panel > p {
-  font-size: 16px;
-}
-.check-list {
-  list-style: none;
-  padding: 24px 0;
-  margin: 25px 0;
-  border-block: 1px solid var(--border);
-}
-.check-list li {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  font-size: 14px;
-  color: var(--color-muted);
-  margin-bottom: 14px;
-}
-.check-list li:last-child {
-  margin-bottom: 0;
-}
-.check-list svg {
-  margin-top: 4px;
-  color: var(--text-gold);
-}
-.acknowledge {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  font-size: 14px;
-  line-height: 1.8;
-  margin-bottom: 23px;
-  cursor: pointer;
-}
-.acknowledge input {
-  width: 17px;
-  height: 17px;
-  flex-shrink: 0;
-  margin-top: 5px;
-  accent-color: var(--color-accent);
-}
-.application-panel .panel-footnote {
-  margin-top: 15px;
-  font-size: 12px;
-  color: var(--color-muted);
-  text-align: center;
-}
 .quiet-callout {
   padding-block: 70px;
   background: var(--surface-muted);
@@ -1142,7 +1055,6 @@ html[lang='my'] .brand {
   .preparation-grid,
   .about-grid,
   .location-feature,
-  .application-layout,
   .learning-grid,
   .faq-layout,
   .contact-grid {
@@ -1223,13 +1135,9 @@ html[lang='my'] .brand {
     gap: 28px;
   }
   .preparation-grid,
-  .application-layout,
   .faq-layout,
   .contact-grid {
     gap: 40px;
-  }
-  .application-panel {
-    padding: 25px;
   }
   .footer-main {
     grid-template-columns: 1.2fr 0.6fr 1fr;
@@ -1331,7 +1239,6 @@ html[lang='my'] .brand {
   .location-feature,
   .learning-grid,
   .preparation-grid,
-  .application-layout,
   .faq-layout,
   .contact-grid {
     grid-template-columns: 1fr;
@@ -1435,18 +1342,6 @@ html[lang='my'] .brand {
   }
   .location-feature img {
     height: 290px;
-  }
-  .application-panel {
-    padding: 30px 25px;
-  }
-  .application-steps {
-    margin-top: 32px;
-  }
-  .application-steps article {
-    gap: 18px;
-  }
-  .application-steps h3 {
-    font-size: 25px;
   }
   .quiet-callout {
     padding-block: 53px;

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import './data-table.css'
 
-export type DataColumn<T> = {
+type DataColumn<T> = {
   key: string
   label: string
   render: (item: T) => ReactNode

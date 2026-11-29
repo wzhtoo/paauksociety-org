@@ -1,10 +1,11 @@
 import policy from './policy.json'
 import type { ApplicationData } from '../application/schema'
 import { todayInMyanmar } from '../application/schema'
+import { isValidDate, isValidEmail } from '../lib/validation'
 
 export type Role = keyof typeof policy.roles
 export type ApplicationStatus = keyof typeof policy.statuses
-export type Permission = (typeof policy.roles.administrator)[number]
+type Permission = (typeof policy.roles.administrator)[number]
 export const statuses = policy.statuses
 export const roles: Record<Role, string> = {
   administrator: 'Administrator',
@@ -174,13 +175,11 @@ export function capacityAvailable(
 export function validateIntake(input: NewApplication): string | null {
   if (!input.full_name.trim() || !input.centre_id || !input.country.trim())
     return 'Complete all required fields.'
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.email)) return 'Enter a valid email address.'
+  if (!isValidEmail(input.email)) return 'Enter a valid email address.'
   if (!/^\+?[\d\s().-]{6,25}$/.test(input.phone)) return 'Enter a valid phone number.'
   if (
-    !/^\d{4}-\d{2}-\d{2}$/.test(input.arrival) ||
-    !/^\d{4}-\d{2}-\d{2}$/.test(input.departure) ||
-    !Number.isFinite(Date.parse(input.arrival)) ||
-    !Number.isFinite(Date.parse(input.departure)) ||
+    !isValidDate(input.arrival) ||
+    !isValidDate(input.departure) ||
     input.departure <= input.arrival
   )
     return 'Departure must be after arrival.'

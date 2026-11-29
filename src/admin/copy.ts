@@ -1,8 +1,8 @@
-import { useLanguage } from '../i18n'
-import type { Language } from '../i18n'
+import { useCallback } from 'react'
+import { languages, useLanguage } from '../i18n'
 
-// Each row follows the language order below; product copy stays out of components.
-const order: Language[] = ['en', 'my', 'zh', 'th', 'si', 'vi']
+// Each row follows the canonical language order from i18n.tsx.
+const order = languages.map(({ code }) => code)
 const rows = [
   ['Overview', 'ခြုံငုံသုံးသပ်ချက်', '概览', 'ภาพรวม', 'දළ විශ්ලේෂණය', 'Tổng quan'],
   ['Applications', 'လျှောက်လွှာများ', '申请', 'ใบสมัคร', 'අයදුම්පත්', 'Đơn đăng ký'],
@@ -295,7 +295,10 @@ const rows = [
 const messages = Object.fromEntries(rows.map((row) => [row[0], row]))
 export function useAdminText() {
   const { language, t } = useLanguage()
-  return (en: string, my?: string) => messages[en]?.[order.indexOf(language)] ?? t(en, my)
+  return useCallback(
+    (en: string, my?: string) => messages[en]?.[order.indexOf(language)] ?? t(en, my),
+    [language, t],
+  )
 }
 
 export function errorText(error: unknown): [string, string] {

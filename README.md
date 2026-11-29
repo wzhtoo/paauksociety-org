@@ -69,6 +69,8 @@ GitHub origin uses the account-specific SSH alias: `git@github.com-wzhtoo:wzhtoo
 - `tailwind.config.ts` and `postcss.config.mjs`: Tailwind 3 utilities and vendor prefixes, using the colour/font variables defined in CSS.
 - `src/styles.css`: shared typography and responsive styles using the palette tokens.
 - `src/lib/browser.ts`: shared viewport, focus, scroll-lock and optional Intl fallbacks.
+- `src/lib/validation.ts`: shared email and calendar-date validation for the worksheet and staff intake.
+- `src/ui/pagination.ts`: shared page clamping and slice bounds for admin lists and pagination controls.
 - `src/application/`: form components, validation schema, country options, and six-language form messages.
 - `src/application.css`: application layout, form states, mobile alignment and A4 print styles.
 
