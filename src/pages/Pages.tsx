@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { BookOpen, ExternalLink, HeartHandshake, Mail, MapPin, Phone, Search } from 'lucide-react'
-import { Accordion, Eyebrow, PageIntro, Principles, VisitBanner } from '../components'
-import { contact, faqCategories, faqs, resources } from '../content'
+import { Accordion, Eyebrow, PageIntro } from '../components'
+import { contact, faqCategories, faqs, resources, sectionHref } from '../content'
 import type { FaqCategory } from '../content'
 import { useLanguage } from '../i18n'
 
@@ -11,6 +11,7 @@ export function About() {
   return (
     <>
       <PageIntro
+        headingLevel={2}
         eyebrow={t('OUR SOCIETY', 'အသင်းအကြောင်း')}
         title={t('In service of the Dhamma.', 'တရားဓမ္မအတွက် ပံ့ပိုးကူညီခြင်း။')}
         image="/images/sima-hall.jpg"
@@ -57,15 +58,10 @@ export function About() {
                 'အသင်း၏ မိတ်ဆက်ဖော်ပြချက်အရ ပြင်ဦးလွင် ဖားအောက်တောရတရားရိပ်သာကို ပံ့ပိုးကူညီလျက်ရှိပါသည်။ ရိပ်သာသည် တရားဓမ္မကို အလေးအနက် လေ့လာကျင့်ကြံလိုသူများကို ကြိုဆိုပါသည်။',
               )}
             </p>
-            <Link to="/contact" className="text-link">
+            <Link to={sectionHref('contact')} className="text-link">
               {t('Connect with the centre', 'ရိပ်သာကို ဆက်သွယ်ရန်')}
             </Link>
           </div>
-        </div>
-      </section>
-      <section className="principles-section">
-        <div className="container">
-          <Principles />
         </div>
       </section>
       <section className="section-pad">
@@ -87,13 +83,12 @@ export function About() {
                 'ပြင်ဦးလွင် တောင်ပေါ်ဒေသရှိ ရိပ်သာသည် တရားအားထုတ်ရန် ရည်စူးထားသော နေရာဖြစ်ပါသည်။ အဖွဲ့လိုက် တရားထိုင်ခြင်းနှင့်အတူ ယောဂီတစ်ဦးချင်း၏ တိုးတက်မှုအလိုက် လမ်းညွှန်သင်ကြားပေးပါသည်။',
               )}
             </p>
-            <Link to="/faq" className="text-link">
+            <Link to={sectionHref('faq')} className="text-link">
               {t('What to know before visiting', 'မလာရောက်မီ သိထားရန်')}
             </Link>
           </div>
         </div>
       </section>
-      <VisitBanner />
     </>
   )
 }
@@ -105,6 +100,7 @@ export function Pariyatti() {
   return (
     <>
       <PageIntro
+        headingLevel={2}
         eyebrow={t('PARIYATTI EDUCATION', 'ပရိယတ္တိပညာရေး')}
         title={t('Learning with purpose.', 'ရည်ရွယ်ချက်ဖြင့် သင်ယူခြင်း။')}
         image="/images/pariyatti-study.jpg"
@@ -151,11 +147,6 @@ export function Pariyatti() {
           </figure>
         </div>
       </section>
-      <section className="principles-section">
-        <div className="container">
-          <Principles />
-        </div>
-      </section>
       <section className="quiet-callout">
         <div className="container">
           <BookOpen
@@ -171,7 +162,7 @@ export function Pariyatti() {
               'ပရိယတ္တိပညာရေးအကြောင်း အသေးစိတ်သိရှိရန် အသင်းကို ဆက်သွယ်မေးမြန်းပါ။',
             )}
           </p>
-          <Link to="/contact" className="button button-primary">
+          <Link to={sectionHref('contact')} className="button button-primary">
             {t('Get in touch', 'ဆက်သွယ်ရန်')}
           </Link>
         </div>
@@ -196,6 +187,7 @@ export function Faq() {
   return (
     <>
       <PageIntro
+        headingLevel={2}
         eyebrow={t('THE VISITOR GUIDE', 'ဧည့်သည်လမ်းညွှန်')}
         title={t('Come prepared. Be present.', 'ကြိုတင်ပြင်ဆင်၍ ရောက်လာပါ။')}
       >
@@ -215,6 +207,15 @@ export function Faq() {
                 'တရားအားထုတ်မှု၊ ခရီးစီစဉ်မှုနှင့် ရိပ်သာတွင်းနေထိုင်မှုတို့အတွက် အဖြေများကို ရှာဖွေပါ။',
               )}
             </p>
+            <div className="guide-note">
+              <BookOpen size={23} strokeWidth={1.4} aria-hidden="true" />
+              <p>
+                {t(
+                  'Please apply ahead of your visit and wait for the centre’s approval before travelling.',
+                  'မလာရောက်မီ ကြိုတင်လျှောက်ထားပြီး ခရီးမထွက်မီ ရိပ်သာ၏ အတည်ပြုချက်ကို စောင့်ဆိုင်းပေးပါ။',
+                )}
+              </p>
+            </div>
             <div className="faq-help">
               <HeartHandshake size={26} strokeWidth={1.3} aria-hidden="true" />
               <h3>{t('Still have a question?', 'ထပ်မံမေးမြန်းလိုပါသလား။')}</h3>
@@ -224,7 +225,7 @@ export function Faq() {
                   'တစ်ဦးချင်းအစီအစဉ်များအတွက် ရိပ်သာကို ဆက်သွယ်မေးမြန်းပါ။',
                 )}
               </p>
-              <Link to="/contact" className="text-link">
+              <Link to={sectionHref('contact')} className="text-link">
                 {t('Contact us', 'ဆက်သွယ်ရန်')}
               </Link>
             </div>
@@ -294,7 +295,6 @@ export function Faq() {
           </div>
         </div>
       </section>
-      <VisitBanner />
     </>
   )
 }
@@ -304,6 +304,7 @@ export function Contact() {
   return (
     <>
       <PageIntro
+        headingLevel={2}
         eyebrow={t('CONTACT US', 'ဆက်သွယ်ရန်')}
         title={t('Let’s begin a conversation.', 'သိလိုသည်များကို မေးမြန်းပါ။')}
         image="/images/sima-hall.jpg"
@@ -387,6 +388,7 @@ export function Resources() {
   return (
     <>
       <PageIntro
+        headingLevel={2}
         eyebrow={t('DHAMMA CONNECTIONS', 'ဓမ္မဆိုင်ရာ လင့်ခ်များ')}
         title={t('A wider community.', 'ကျယ်ပြန့်သော ဓမ္မအသိုင်းအဝိုင်း။')}
       >
@@ -418,7 +420,6 @@ export function Resources() {
           ))}
         </div>
       </section>
-      <VisitBanner />
     </>
   )
 }

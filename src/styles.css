@@ -223,6 +223,10 @@ p {
   border-bottom: 1px solid var(--border);
   backdrop-filter: blur(12px);
 }
+.public-section,
+.public-page #welcome {
+  scroll-margin-top: var(--public-header-offset, 112px);
+}
 .brand {
   display: inline-flex;
   align-items: center;
@@ -522,23 +526,6 @@ p {
   max-width: 460px;
   font-size: 16px;
 }
-.preparation-section {
-  padding-block: 85px;
-  background: var(--surface-muted);
-}
-.preparation-grid {
-  display: grid;
-  grid-template-columns: 0.85fr 1fr;
-  gap: 105px;
-  align-items: flex-start;
-}
-.preparation-grid h2 {
-  margin-bottom: 22px;
-}
-.preparation-grid > div:first-child > p:not(.eyebrow) {
-  font-size: 16px;
-  margin-bottom: 22px;
-}
 .guide-note {
   margin-top: 34px;
   display: flex;
@@ -633,7 +620,7 @@ p {
   object-fit: cover;
   object-position: center 50%;
 }
-.page-intro h1 {
+.page-intro-title {
   max-width: 950px;
   font-size: clamp(2.7rem, 5vw, 4.3rem);
   font-weight: 400;
@@ -1052,7 +1039,6 @@ html[lang='my'] .brand {
     font-size: 27px;
   }
   .welcome-grid,
-  .preparation-grid,
   .about-grid,
   .location-feature,
   .learning-grid,
@@ -1134,7 +1120,6 @@ html[lang='my'] .brand {
   .pathway-grid {
     gap: 28px;
   }
-  .preparation-grid,
   .faq-layout,
   .contact-grid {
     gap: 40px;
@@ -1155,6 +1140,10 @@ html[lang='my'] .brand {
   }
 }
 @media (max-width: 767px) {
+  .public-section,
+  .public-page #welcome {
+    scroll-margin-top: var(--public-header-offset, 96px);
+  }
   html {
     scroll-padding-top: 90px;
   }
@@ -1238,7 +1227,6 @@ html[lang='my'] .brand {
   .about-grid,
   .location-feature,
   .learning-grid,
-  .preparation-grid,
   .faq-layout,
   .contact-grid {
     grid-template-columns: 1fr;
@@ -1305,9 +1293,6 @@ html[lang='my'] .brand {
   .pathway-copy p {
     max-width: none;
   }
-  .preparation-section {
-    padding-block: 57px;
-  }
   .guide-note {
     margin-top: 27px;
   }
@@ -1327,7 +1312,7 @@ html[lang='my'] .brand {
   .page-intro {
     padding-block: 55px 58px;
   }
-  .page-intro h1 {
+  .page-intro-title {
     font-size: 44px;
   }
   .page-intro p:not(.eyebrow) {

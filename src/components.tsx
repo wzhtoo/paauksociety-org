@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { Link, NavLink, useLocation } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import {
   BookOpen,
   ChevronDown,
@@ -13,20 +13,42 @@ import {
   Phone,
   X,
 } from 'lucide-react'
-import { contact, navigation } from './content'
+import { contact, navigation, sectionHref } from './content'
+import type { PublicSectionId } from './content'
 import { useLanguage } from './i18n'
 import { LanguagePicker } from './Preferences'
 import { Modal } from './ui/Modal'
 
-export function Header() {
-  const { localize, t } = useLanguage()
+function NavigationLinks({
+  activeSection,
+  onNavigate,
+}: {
+  activeSection?: PublicSectionId
+  onNavigate?: () => void
+}) {
+  const { localize } = useLanguage()
+  return navigation.map((item) => (
+    <Link
+      key={item.to}
+      to={item.to}
+      className={activeSection === item.section ? 'active' : undefined}
+      aria-current={activeSection === item.section ? 'location' : undefined}
+      onClick={onNavigate}
+    >
+      {localize(item.label)}
+    </Link>
+  ))
+}
+
+export function Header({ activeSection }: { activeSection?: PublicSectionId }) {
+  const { t } = useLanguage()
   const [open, setOpen] = useState(false)
   const menuButton = useRef<HTMLButtonElement>(null)
   const location = useLocation()
 
   useEffect(() => {
     setOpen(false)
-  }, [location.pathname])
+  }, [location.key])
   useEffect(() => {
     if (!open) return
     const onResize = () => {
@@ -81,11 +103,7 @@ export function Header() {
             </span>
           </Link>
           <nav aria-label={t('Main navigation', 'ပင်မလမ်းညွှန်')} className="desktop-nav">
-            {navigation.map((item) => (
-              <NavLink key={item.to} to={item.to} end={item.to === '/'}>
-                {localize(item.label)}
-              </NavLink>
-            ))}
+            <NavigationLinks activeSection={activeSection} />
           </nav>
           <div className="header-controls">
             <LanguagePicker />
@@ -107,17 +125,8 @@ export function Header() {
               className="mobile-nav"
               aria-label={t('Mobile navigation', 'ဖုန်းအတွက် လမ်းညွှန်')}
             >
-              {navigation.map((item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  end={item.to === '/'}
-                  onClick={() => setOpen(false)}
-                >
-                  {localize(item.label)}
-                </NavLink>
-              ))}
-              <Link to="/links" onClick={() => setOpen(false)}>
+              <NavigationLinks activeSection={activeSection} onNavigate={() => setOpen(false)} />
+              <Link to={sectionHref('links')} onClick={() => setOpen(false)}>
                 {t('Dhamma connections', 'ဓမ္မဆိုင်ရာ လင့်ခ်များ')}
               </Link>
               <Link
@@ -149,18 +158,21 @@ export function PageIntro({
   title,
   children,
   image = '/images/forest-kutis.jpg',
+  headingLevel = 1,
 }: {
   eyebrow: string
   title: string
   children: ReactNode
   image?: string
+  headingLevel?: 1 | 2
 }) {
+  const Heading = headingLevel === 1 ? 'h1' : 'h2'
   return (
     <section className="page-intro">
-      <img className="page-intro-photo" src={image} alt="" fetchPriority="high" />
+      <img className="page-intro-photo" src={image} alt="" loading="lazy" />
       <div className="container relative z-10">
         <Eyebrow light>{eyebrow}</Eyebrow>
-        <h1>{title}</h1>
+        <Heading className="page-intro-title">{title}</Heading>
         <p>{children}</p>
       </div>
     </section>
@@ -298,7 +310,7 @@ export function Footer() {
                   {localize(item.label)}
                 </Link>
               ))}
-              <Link to="/links">{t('Dhamma connections', 'ဓမ္မဆိုင်ရာ လင့်ခ်များ')}</Link>
+              <Link to={sectionHref('links')}>{t('Dhamma connections', 'ဓမ္မဆိုင်ရာ လင့်ခ်များ')}</Link>
             </div>
           </div>
           <div className="footer-contact">

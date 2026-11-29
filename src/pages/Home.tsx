@@ -1,11 +1,11 @@
 import { Link } from 'react-router'
-import { BookOpen, ChevronDown, MapPin } from 'lucide-react'
-import { Accordion, Eyebrow, Principles, VisitBanner } from '../components'
-import { faqs } from '../content'
+import { ChevronDown, MapPin } from 'lucide-react'
+import { Eyebrow, Principles } from '../components'
+import { sectionHref } from '../content'
 import { useLanguage } from '../i18n'
 
 export function Home() {
-  const { localize, t } = useLanguage()
+  const { t } = useLanguage()
   return (
     <>
       <section className="home-hero">
@@ -38,7 +38,7 @@ export function Home() {
             <Link to="/application" className="button button-primary">
               {t('Begin your journey', 'တရားအားထုတ်ရန် လျှောက်ထားမည်')}
             </Link>
-            <Link to="/about" className="hero-secondary">
+            <Link to={sectionHref('about')} className="hero-secondary">
               {t('Discover our society', 'အသင်းအကြောင်း လေ့လာမည်')}
             </Link>
           </div>
@@ -76,7 +76,7 @@ export function Home() {
                 'အသင်းသည် အလွန်ကြည်ညိုဖွယ် ဖားအောက်တောရဆရာတော် ဘဒ္ဒန္တဦးအာစိဏ္ဏနှင့် သံဃမဟာနာယကအဖွဲ့၏ ဩဝါဒခံယူကာ ပြင်ဦးလွင်ရှိ တရားရိပ်သာကို ပံ့ပိုးကူညီပါသည်။',
               )}
             </p>
-            <Link to="/about" className="text-link">
+            <Link to={sectionHref('about')} className="text-link">
               {t('Get to know Pa-Auk Society', 'ဖားအောက်အသင်းအကြောင်း ပိုမိုလေ့လာရန်')}
             </Link>
           </div>
@@ -147,7 +147,7 @@ export function Home() {
               </div>
             </article>
             <article className="pathway-card">
-              <Link to="/pariyatti" className="pathway-image" tabIndex={-1} aria-hidden="true">
+              <Link to={sectionHref('pariyatti')} className="pathway-image" tabIndex={-1} aria-hidden="true">
                 <img
                   src="/images/pariyatti-study.jpg"
                   alt=""
@@ -165,7 +165,7 @@ export function Home() {
                     'ပါဠိစာပေလေ့လာခြင်းနှင့် လက်တွေ့ကျင့်ကြံမှုကို ပေါင်းစပ်ထားသည့် သံဃာ့ပညာရေး ရည်မှန်းချက်ကို လေ့လာပါ။',
                   )}
                 </p>
-                <Link to="/pariyatti" className="text-link">
+                <Link to={sectionHref('pariyatti')} className="text-link">
                   {t('Discover Pariyatti education', 'ပရိယတ္တိပညာရေးကို လေ့လာမည်')}
                 </Link>
               </div>
@@ -174,40 +174,7 @@ export function Home() {
         </div>
       </section>
 
-      <section className="preparation-section">
-        <div className="container preparation-grid">
-          <div>
-            <Eyebrow>{t('BEFORE YOU ARRIVE', 'မလာရောက်မီ သိထားရန်')}</Eyebrow>
-            <h2>{t('A considered beginning.', 'ကြိုတင်ပြင်ဆင်၍ အစပြုပါ။')}</h2>
-            <p>
-              {t(
-                'A little preparation helps you give your full attention to practice. Start with the essentials for your stay.',
-                'ကြိုတင်ပြင်ဆင်ထားခြင်းက တရားအားထုတ်မှုကို အပြည့်အဝ အာရုံစိုက်နိုင်စေပါသည်။ နေထိုင်မှုအတွက် အခြေခံအချက်များကို လေ့လာပါ။',
-              )}
-            </p>
-            <Link to="/faq" className="text-link">
-              {t('Read the visitor guide', 'ဧည့်သည်လမ်းညွှန်ကို ဖတ်ရန်')}
-            </Link>
-            <div className="guide-note">
-              <BookOpen size={23} strokeWidth={1.4} aria-hidden="true" />
-              <p>
-                {t(
-                  'Please apply ahead of your visit and wait for the centre’s approval before travelling.',
-                  'မလာရောက်မီ ကြိုတင်လျှောက်ထားပြီး ခရီးမထွက်မီ ရိပ်သာ၏ အတည်ပြုချက်ကို စောင့်ဆိုင်းပေးပါ။',
-                )}
-              </p>
-            </div>
-          </div>
-          <div>
-            {[faqs[0], faqs[1], faqs[5]].map((faq) => (
-              <Accordion key={faq.id} id={`home-${faq.id}`} question={localize(faq.question)}>
-                {localize(faq.answer)}
-              </Accordion>
-            ))}
-          </div>
-        </div>
-      </section>
-      <VisitBanner />
+
     </>
   )
 }

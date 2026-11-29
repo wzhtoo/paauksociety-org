@@ -13,7 +13,7 @@ import {
   Upload,
   UserRound,
 } from 'lucide-react'
-import { contact } from '../content'
+import { contact, sectionHref } from '../content'
 import { Eyebrow } from '../components'
 import { useLanguage } from '../i18n'
 import { createRegionFormatter } from '../lib/browser'
@@ -357,7 +357,7 @@ export function ApplicationForm() {
             <Mail size={21} strokeWidth={1.4} aria-hidden="true" />
             <h3>{at('Need a hand?')}</h3>
             <a href={`mailto:${contact.email}`}>{contact.email}</a>
-            <Link to="/contact">{t('Contact the centre', 'ရိပ်သာကို ဆက်သွယ်ရန်')}</Link>
+            <Link to={sectionHref('contact')}>{t('Contact the centre', 'ရိပ်သာကို ဆက်သွယ်ရန်')}</Link>
           </div>
         </aside>
 

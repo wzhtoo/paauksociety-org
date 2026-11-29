@@ -104,6 +104,20 @@
 
 **EN:** Verification passed: 98 frontend tests, 18 database tests, TypeScript, production build, policy drift, compatibility guards and diff checks. Regression coverage exercises pagination/filter navigation and invalid/leap-day intake. Static analysis is bounded to references and repeated blocks, not proof that all semantic duplication is absent. Browser visual/device QA was not performed.
 
+## ၁၃။ Public single-page navigation — 29 November 2026
+
+**MY:** Public Home၊ Our society၊ Pariyatti၊ Visitor guide၊ Dhamma connections နှင့် Contact ကို continuous page တစ်ခုထဲတွင် ပြသည်။ Contact အပါအဝင် navigation links များသည် `/#section` သို့ scroll သွားပြီး အပေါ်ရှိ content နှင့် FAQ state မပျောက်တော့ပါ။ Legacy paths/aliases များက matching anchor သို့ redirect လုပ်သည်။ Section order၊ labels၊ titles နှင့် legacy routes ကို `src/content.ts` တစ်နေရာမှ ယူသည်။ Application နှင့် Admin ကို သီးသန့် routes အဖြစ် ဆက်ထားသည်။
+
+**EN:** The public Home, society, Pariyatti, visitor guide, Dhamma connections and Contact sections now form one continuous page. Navigation scrolls to `/#section` anchors while retaining preceding content and FAQ state; legacy paths/aliases redirect to the matching anchor. Section order, labels, titles and legacy routes share `src/content.ts`. Application and Admin remain dedicated routes.
+
+**MY:** Active menu သည် scroll position ကို လိုက်ပြီး sticky header အမြင့်အမှန်မှ scroll offset ယူသည်။ Optional ResizeObserver မရလျှင် viewport/language-change fallback ဆက်ရှိသည်။ Hash navigation က target ကို focus ပေးပြီး language ပြောင်းရုံဖြင့် focus/scroll မရွှေ့ပါ။ H1 တစ်ခုသာထားပြီး နောက် section introductions များကို H2 ဖြင့် ပြသည်။ Desktop/mobile navigation markup ကို ပြန်သုံးပြီး repeated Principles၊ FAQ preview နှင့် visit banners ကို တစ်နေရာစီသာထားသည်။ အရေးကြီး visitor note ကို full guide ထဲ ရွှေ့ပြီး မသုံးတော့သည့် preview CSS ကို ရှင်းသည်။
+
+**EN:** Active navigation follows scroll position, and anchor spacing uses the measured sticky-header height with viewport/language fallbacks when ResizeObserver is unavailable. Hash navigation focuses its target; changing language alone preserves focus/scroll. One H1 introduces the page, with H2 section introductions. Desktop/mobile navigation shares one renderer; repeated Principles, FAQ previews and visit banners are consolidated. The visitor note moves into the full guide, and unused preview CSS is removed.
+
+**MY:** Verification — frontend tests ၁၀၄ ခု၊ database tests ၁၈ ခုနှင့် production build/policy/compatibility checks အောင်မြင်သည်။ Contact navigation နောက် content DOM မပြောင်းခြင်း၊ repeat clicks၊ deep/legacy links၊ mobile drawer၊ active scroll state၊ header-height offsets၊ unique IDs၊ FAQ state နှင့် language/focus ကို စစ်သည်။ Browser access host မရသဖြင့် visual/device QA မလုပ်နိုင်ခဲ့ပါ။
+
+**EN:** Verification passed: 104 frontend tests, 18 database tests and production build/policy/compatibility checks. Coverage includes DOM retention after Contact navigation, repeated clicks, deep/legacy links, mobile drawer behavior, active scroll state, header-height offsets, unique IDs, FAQ state and language/focus behavior. Browser access was unavailable, so visual/device QA was not performed.
+
 ## နောက်ဆုံးစစ်ဆေးမှုအထောက်အထား / Latest verification evidence
 
 - **MY:** Palette batch တွင် frontend tests **၈၇ ခု** နှင့် database tests **၁၈ ခု** အောင်မြင်ခဲ့သည်။ Toolbar CSS batch တွင် production build၊ compatibility guard နှင့် generated toolbar rule ကို စစ်ပြီး အောင်မြင်ခဲ့သည်။ **EN:** The palette batch passed **87 frontend tests** and **18 database tests**. The toolbar CSS batch passed the production build, compatibility guard and generated toolbar-rule check.

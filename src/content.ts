@@ -14,13 +14,72 @@ export const contact = {
   },
 }
 
-export const navigation: { to: string; label: Localized }[] = [
-  { to: '/', label: { en: 'Home', my: 'ပင်မစာမျက်နှာ' } },
-  { to: '/about', label: { en: 'Our society', my: 'အသင်းအကြောင်း' } },
-  { to: '/pariyatti', label: { en: 'Pariyatti', my: 'ပရိယတ္တိ' } },
-  { to: '/faq', label: { en: 'Visitor guide', my: 'ဧည့်သည်လမ်းညွှန်' } },
-  { to: '/contact', label: { en: 'Contact', my: 'ဆက်သွယ်ရန်' } },
-]
+// Section order, old URLs, navigation labels and document titles share one owner.
+export const publicSections = [
+  {
+    id: 'home',
+    path: '/',
+    aliases: [],
+    inNavigation: true,
+    label: { en: 'Home', my: 'ပင်မစာမျက်နှာ' },
+    title: { en: 'A place for the practice of Dhamma', my: 'တရားဓမ္မ ကျင့်ကြံရာ' },
+  },
+  {
+    id: 'about',
+    path: '/about',
+    aliases: [],
+    inNavigation: true,
+    label: { en: 'Our society', my: 'အသင်းအကြောင်း' },
+    title: { en: 'Our society', my: 'အသင်းအကြောင်း' },
+  },
+  {
+    id: 'pariyatti',
+    path: '/pariyatti',
+    aliases: ['/paliyati'],
+    inNavigation: true,
+    label: { en: 'Pariyatti', my: 'ပရိယတ္တိ' },
+    title: { en: 'Pariyatti education', my: 'ပရိယတ္တိပညာရေး' },
+  },
+  {
+    id: 'faq',
+    path: '/faq',
+    aliases: [],
+    inNavigation: true,
+    label: { en: 'Visitor guide', my: 'ဧည့်သည်လမ်းညွှန်' },
+    title: { en: 'Visitor guide', my: 'ဧည့်သည်လမ်းညွှန်' },
+  },
+  {
+    id: 'links',
+    path: '/links',
+    aliases: [],
+    inNavigation: false,
+    label: { en: 'Dhamma connections', my: 'ဓမ္မဆိုင်ရာ လင့်ခ်များ' },
+    title: { en: 'Dhamma connections', my: 'ဓမ္မဆိုင်ရာ လင့်ခ်များ' },
+  },
+  {
+    id: 'contact',
+    path: '/contact',
+    aliases: ['/contact-us'],
+    inNavigation: true,
+    label: { en: 'Contact', my: 'ဆက်သွယ်ရန်' },
+    title: { en: 'Contact us', my: 'ဆက်သွယ်ရန်' },
+  },
+] as const
+
+export type PublicSectionId = (typeof publicSections)[number]['id']
+export const sectionHref = (id: PublicSectionId) => `/#${id}`
+export const navigation = publicSections
+  .filter((section) => section.inNavigation)
+  .map((section) => ({ to: sectionHref(section.id), section: section.id, label: section.label }))
+
+export function publicSectionForLocation(pathname: string, hash: string) {
+  const path = pathname.replace(/\/+$/, '') || '/'
+  if (path === '/')
+    return publicSections.find((section) => section.id === hash.slice(1)) ?? publicSections[0]
+  return publicSections.find(
+    (section) => section.path === path || (section.aliases as readonly string[]).includes(path),
+  )
+}
 
 export type FaqCategory = 'practice' | 'planning' | 'daily-life'
 export const faqCategories: { id: 'all' | FaqCategory; label: Localized }[] = [
