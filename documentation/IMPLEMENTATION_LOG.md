@@ -66,6 +66,20 @@
 
 **EN:** Verification passed: 90 frontend tests, 18 database tests, TypeScript, production build, policy drift and browser-compatibility guards. Account-menu coverage includes identity, Sign in/Sign out navigation, keyboard/typeahead behavior, Escape/outside dismissal, focus restoration and a 320px Myanmar viewport.
 
+## ၁၀။ Demo ကို development အတွက်သာ ထားခြင်း / Development-only demo — 29 November 2026
+
+**MY:** Live Admin အသုံးပြုနိုင်ပြီဖြစ်သောကြောင့် user ၏ဆုံးဖြတ်ခိုင်းချက်အရ Production/Preview release builds မှ Login demo entry ကို ဖြုတ်ပြီး `/admin/demo/...` ကို `/admin` သို့ redirect လုပ်သည်။ Demo workspace ကို development-only lazy import ခွဲထား၍ နမူနာ records နှင့် memory repository ကို release bundle ထဲ မထည့်တော့ပါ။ `npm run dev` တွင် local demo နှင့် existing UI tests ကို ဆက်သုံးနိုင်သည်။ Live Supabase data၊ staff permissions နှင့် account menu ကို မပြောင်းပါ။
+
+**EN:** With live Admin access available, the requested product decision removes the login demo entry from Production/Preview release builds and redirects `/admin/demo/...` to `/admin`. A development-only lazy import keeps the sample records and memory repository out of release bundles. `npm run dev` retains the local demo and existing UI test coverage. Live Supabase data, staff permissions and the account menu are unchanged.
+
+**MY:** Duplicate audit — workspace routes ကို shared module ထဲ ရွှေ့၍ live/local demo နှစ်ခုလုံးက တစ်နေရာတည်းမှ ပြန်သုံးသည်။ Login setup message သည် demo မရှိသော release တွင် နမူနာကြည့်ရန် မညွှန်တော့ဘဲ ဘာသာစကား ခြောက်မျိုးဖြင့် ပြသည်။
+
+**EN:** Duplicate audit: shared workspace routes are reused by live and local-demo entry points. The six-language unavailable-sign-in message no longer directs release users to a missing demo.
+
+**MY:** Verification — frontend tests ၉၄ ခု၊ database tests ၁၈ ခုနှင့် production build/compatibility guards အောင်မြင်သည်။ Release-mode tests က demo entry မရှိခြင်းနှင့် demo/deep links ကို sign-in သို့ redirect လုပ်ခြင်း စစ်သည်။ Existing tests က local demo ဆက်အလုပ်လုပ်ကြောင်း စစ်သည်။ Generated JavaScript တွင် demo login markup၊ sample identity/records နှင့် DemoWorkspace chunk မပါကြောင်း၊ demo route က `/admin` သို့ redirect ဖြစ်ကြောင်း စစ်ပြီးဖြစ်သည်။ Browser visual/device QA မလုပ်ထားပါ။
+
+**EN:** Verification passed: 94 frontend tests, 18 database tests and the production build/compatibility guards. Release-mode tests cover removal of the demo entry and redirects from demo/deep links to sign-in; existing tests exercise the retained local demo. Generated JavaScript was checked for absent demo-login markup, sample identity/records and DemoWorkspace chunks, and for the `/admin` redirect. Browser visual/device QA was not performed.
+
 ## နောက်ဆုံးစစ်ဆေးမှုအထောက်အထား / Latest verification evidence
 
 - **MY:** Palette batch တွင် frontend tests **၈၇ ခု** နှင့် database tests **၁၈ ခု** အောင်မြင်ခဲ့သည်။ Toolbar CSS batch တွင် production build၊ compatibility guard နှင့် generated toolbar rule ကို စစ်ပြီး အောင်မြင်ခဲ့သည်။ **EN:** The palette batch passed **87 frontend tests** and **18 database tests**. The toolbar CSS batch passed the production build, compatibility guard and generated toolbar-rule check.

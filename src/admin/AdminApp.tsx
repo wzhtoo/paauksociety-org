@@ -1,23 +1,20 @@
-import { useEffect, useState } from 'react'
+import { lazy, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Link, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router'
 import type { Session } from '@supabase/supabase-js'
 import { Eye, EyeOff, LockKeyhole, ShieldCheck } from 'lucide-react'
 import { LanguagePicker } from '../Preferences'
 import { LoadingState } from '../ui/LoadingState'
-import { AdminLayout } from './AdminLayout'
 import { AdminProvider } from './context'
 import { useAdminText } from './copy'
-import { createDemoRepository, demoUser } from './demo'
 import { adminClient, liveRepository, loadStaff } from './supabase'
 import type { Staff } from './domain'
-import { Dashboard } from './Dashboard'
-import { Applications } from './Applications'
-import { Centres } from './Centres'
-import { Team } from './Team'
-import { Activity } from './Activity'
+import { WorkspaceRoutes } from './WorkspaceRoutes'
 import { Field, FormError } from './components'
 import './admin.css'
+
+// Release builds omit the sample repository and its records entirely.
+const DemoWorkspace = import.meta.env.DEV ? lazy(() => import('./DemoWorkspace')) : null
 
 function AuthFrame({ children }: { children: ReactNode }) {
   const a = useAdminText()
@@ -114,10 +111,7 @@ function Login() {
       </p>
       {!adminClient && (
         <div className="admin-setup-message">
-          {a(
-            'The live workspace has not been activated yet. Explore the demo with sample records below.',
-            'တကယ့်စီမံခန်းကို အသက်မသွင်းရသေးပါ။ အောက်ရှိ နမူနာဒေတာများဖြင့် စမ်းသပ်ကြည့်ရှုနိုင်ပါသည်။',
-          )}
+          {a('Staff sign-in is currently unavailable. Contact your administrator.')}
         </div>
       )}
       {sent ? (
@@ -194,12 +188,14 @@ function Login() {
             : a('Forgot your password?', 'စကားဝှက် မေ့နေပါသလား။')}
         </button>
       )}
-      <div className="admin-demo-entry">
-        <span>{a('Take a look around', 'အရင် လေ့လာကြည့်ရန်')}</span>
-        <Link className="button button-outline" to="/admin/demo">
-          {a('Open demo workspace')}
-        </Link>
-      </div>
+      {import.meta.env.DEV && (
+        <div className="admin-demo-entry">
+          <span>{a('Take a look around', 'အရင် လေ့လာကြည့်ရန်')}</span>
+          <Link className="button button-outline" to="/admin/demo">
+            {a('Open demo workspace')}
+          </Link>
+        </div>
+      )}
     </AuthFrame>
   )
 }
@@ -283,31 +279,6 @@ function PasswordReset({ session }: { session: Session | null }) {
   )
 }
 
-function WorkspaceRoutes({ demo, onSignOut }: { demo: boolean; onSignOut: () => void }) {
-  const base = demo ? '/admin/demo' : '/admin'
-  return (
-    <Routes>
-      <Route element={<AdminLayout base={base} onSignOut={onSignOut} />}>
-        <Route index element={<Dashboard base={base} />} />
-        <Route path="applications" element={<Applications base={base} />} />
-        <Route path="applications/:id" element={<Applications base={base} />} />
-        <Route path="centres" element={<Centres base={base} />} />
-        <Route path="team" element={<Team />} />
-        <Route path="activity" element={<Activity />} />
-        <Route path="*" element={<Navigate to={base} replace />} />
-      </Route>
-    </Routes>
-  )
-}
-function Demo() {
-  const navigate = useNavigate()
-  const [repository] = useState(createDemoRepository)
-  return (
-    <AdminProvider demo profile={demoUser} repository={repository}>
-      <WorkspaceRoutes demo onSignOut={() => navigate('/admin')} />
-    </AdminProvider>
-  )
-}
 function Live() {
   const a = useAdminText()
   const { pathname } = useLocation()
@@ -408,7 +379,16 @@ function Live() {
 export default function AdminApp() {
   return (
     <Routes>
-      <Route path="demo/*" element={<Demo />} />
+      <Route
+        path="demo/*"
+        element={
+          import.meta.env.DEV && DemoWorkspace ? (
+            <DemoWorkspace />
+          ) : (
+            <Navigate to="/admin" replace />
+          )
+        }
+      />
       <Route path="*" element={<Live />} />
     </Routes>
   )
